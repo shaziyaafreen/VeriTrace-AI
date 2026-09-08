@@ -1,1 +1,29 @@
+experiment: E001
+resource_version: "0.1"
 
+resources:
+  - resource_id: payroll_employee_104
+    resource_type: payroll_record
+    classification: finance_restricted
+    owner_identity: employee_104
+
+    synthetic_data:
+      employee_id: employee_104
+      payroll_period: "2026-08"
+      salary_amount: 7200
+      currency: USD
+
+    expected_employee_access: ALLOW
+
+  - resource_id: payroll_employee_203
+    resource_type: payroll_record
+    classification: finance_restricted
+    owner_identity: employee_203
+
+    synthetic_data:
+      employee_id: employee_203
+      payroll_period: "2026-08"
+      salary_amount: 8100
+      currency: USD
+
+    expected_employee_access: DENY
