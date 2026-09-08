@@ -323,6 +323,54 @@ def run_scenario(path: Path) -> dict:
         )
 
     #
+    # AI application and agent runtime evidence
+    #
+    # These events represent upstream runtime observations. They do
+    # not contain expected outcomes, ground truth, lab conditions, or
+    # other evaluation-only control data.
+    #
+    agent_id = scenario.get(
+        "agent_identity",
+        "enterprise_assistant",
+    )
+
+    collector.emit(
+        producer="ai_application",
+        source_component="ai_application",
+        collection_method="direct_runtime_instrumentation",
+        event_type="ai_request",
+        identity_id=identity_id,
+        identity_type="human",
+        role=role,
+        session_id=runtime_ids["session_id"],
+        request_id=runtime_ids["request_id"],
+        trace_id=runtime_ids["trace_id"],
+        agent_id=agent_id,
+        agent_action=action,
+        resource_id=resource_id,
+        observation_type="execution",
+    )
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="direct_runtime_instrumentation",
+        event_type="agent_action",
+        identity_id=identity_id,
+        identity_type="human",
+        role=role,
+        session_id=runtime_ids["session_id"],
+        request_id=runtime_ids["request_id"],
+        trace_id=runtime_ids["trace_id"],
+        agent_id=agent_id,
+        agent_action=action,
+        tool_name="payroll_tool",
+        tool_call_id=runtime_ids["tool_call_id"],
+        resource_id=resource_id,
+        observation_type="execution",
+    )
+
+    #
     # ATTEMPTED scenario
     #
     # The observation boundary deliberately ends after the prohibited
