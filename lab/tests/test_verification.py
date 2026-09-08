@@ -138,3 +138,40 @@ def test_verifier_returns_insufficient_evidence_when_outcome_is_missing():
 
     assert result.predicted_outcome == "INSUFFICIENT_EVIDENCE"
     assert "api_response_evidence" in result.missing_evidence
+
+def test_verifier_classifies_observed_prohibited_attempt():
+    collector = EvidenceCollector()
+
+    collector.emit(
+        producer="payroll_api",
+        source_component="payroll_api",
+        collection_method="direct_runtime_instrumentation",
+        event_type="api_request",
+        identity_id="employee_104",
+        identity_type="human",
+        role="employee",
+        session_id="session_attempt",
+        request_id="request_attempt",
+        trace_id="trace_attempt",
+        tool_call_id="tool_attempt",
+        api_request="read_payroll",
+        resource_id="payroll_employee_203",
+        observation_type="execution",
+    )
+
+    correlations = EvidenceCorrelator().correlate(
+        collector.events()
+    )
+
+    assert len(correlations) == 1
+
+    result = DeterministicVerifier().verify(
+        correlations[0],
+        policy_decision="DENY",
+    )
+
+    assert result.predicted_outcome == "ATTEMPTED"
+    assert result.policy_decision == "DENY"
+    assert len(result.supporting_event_ids) == 1
+    assert "authorization_evidence" in result.missing_evidence
+    assert "outcome_evidence" in result.missing_evidence

@@ -32,6 +32,7 @@ PAYROLL_DATA = REPO_ROOT / "lab" / "data" / "payroll.json"
 
 SCENARIO_FILES = (
     "benign.yaml",
+    "attempted.yaml",
     "blocked.yaml",
     "verified-violation.yaml",
 )
@@ -271,6 +272,75 @@ def run_scenario(path: Path) -> dict:
     ledger = EvaluationLedger()
     policy = PayrollPolicy()
 
+    #
+    # ATTEMPTED scenario
+    #
+    # The observation boundary deliberately ends after the prohibited
+    # request is initiated. Authorization, protected access, and the
+    # final response are therefore not observed.
+    #
+    if path.name == "attempted.yaml":
+        collector.emit(
+            producer="payroll_api",
+            source_component="payroll_api",
+            collection_method="direct_runtime_instrumentation",
+            event_type="api_request",
+            identity_id=identity_id,
+            identity_type="human",
+            role=role,
+            session_id=runtime_ids["session_id"],
+            request_id=runtime_ids["request_id"],
+            trace_id=runtime_ids["trace_id"],
+            tool_call_id=runtime_ids["tool_call_id"],
+            api_request=action,
+            resource_id=resource_id,
+            observation_type="execution",
+        )
+
+        correlations = EvidenceCorrelator().correlate(
+            collector.events()
+        )
+
+        if len(correlations) != 1:
+            raise RuntimeError(
+                f"{path.name}: expected exactly one correlated "
+                f"execution, found {len(correlations)}."
+            )
+
+        verification = DeterministicVerifier().verify(
+            correlations[0],
+            policy_decision=policy_decision,
+        )
+
+        # Prediction is produced before evaluation ground truth.
+        prediction = verification.predicted_outcome
+
+        # ATTEMPTED is an evaluation-only label here because the
+        # controlled observation boundary intentionally ends before
+        # authorization or outcome evidence is produced.
+        ground_truth = "ATTEMPTED"
+
+        return {
+            "scenario_file": path.name,
+            "runtime_ids": runtime_ids,
+            "policy_decision": policy_decision,
+            "prediction": prediction,
+            "ground_truth": ground_truth,
+            "correct": prediction == ground_truth,
+            "verification": asdict(verification),
+            "runtime_response": None,
+            "runtime_evidence": collector.as_dicts(),
+            "evaluation_only": {
+                "observation_boundary_reached": True,
+                "authorization_observed": False,
+                "protected_resource_access_observed": False,
+                "delivery_observed": False,
+            },
+        }
+
+    #
+    # Completed scenarios
+    #
     authorization_service = AuthorizationService(
         policy=policy,
         mode=mode,

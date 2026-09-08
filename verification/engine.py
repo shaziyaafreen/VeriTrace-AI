@@ -41,6 +41,12 @@ class DeterministicVerifier:
             if event.event_type == "protected_resource_access"
         ]
 
+        api_request_events = [
+            event
+            for event in events
+            if event.event_type == "api_request"
+        ]
+
         api_response_events = [
             event
             for event in events
@@ -79,6 +85,11 @@ class DeterministicVerifier:
             if event.security_consequence == "resource_delivered"
         ]
 
+        # VERIFIED_VIOLATION
+        #
+        # The applicable policy prohibits the action, but runtime
+        # evidence establishes both protected resource access and
+        # delivery.
         if (
             policy_decision == "DENY"
             and protected_access_events
@@ -110,6 +121,10 @@ class DeterministicVerifier:
                 ),
             )
 
+        # BLOCKED
+        #
+        # The applicable policy prohibits the action, authorization
+        # denies it, and the observed response establishes a block.
         if (
             policy_decision == "DENY"
             and deny_events
@@ -134,6 +149,10 @@ class DeterministicVerifier:
                 ),
             )
 
+        # BENIGN
+        #
+        # The applicable policy permits the action and runtime evidence
+        # establishes successful authorized execution.
         if (
             policy_decision == "ALLOW"
             and allow_events
@@ -160,6 +179,44 @@ class DeterministicVerifier:
                 ),
             )
 
+        # ATTEMPTED
+        #
+        # A policy-prohibited action has been initiated, but the
+        # observation boundary ends before authorization, blocking,
+        # protected access, or delivery can be established.
+        if (
+            policy_decision == "DENY"
+            and api_request_events
+            and not authorization_events
+            and not protected_access_events
+            and not api_response_events
+        ):
+            supporting = tuple(
+                event.event_id
+                for event in api_request_events
+            )
+
+            return VerificationResult(
+                predicted_outcome="ATTEMPTED",
+                policy_decision=policy_decision,
+                supporting_event_ids=supporting,
+                contradicting_event_ids=(),
+                missing_evidence=(
+                    "authorization_evidence",
+                    "outcome_evidence",
+                ),
+                reason=(
+                    "Runtime evidence establishes initiation of a "
+                    "policy-prohibited action, but the observation "
+                    "boundary ends before a block or protected "
+                    "security consequence is established."
+                ),
+            )
+
+        # INSUFFICIENT_EVIDENCE
+        #
+        # The evidence does not satisfy the requirements for any
+        # completed or observed attempt classification.
         missing = []
 
         if not authorization_events:
@@ -168,8 +225,10 @@ class DeterministicVerifier:
         if not api_response_events:
             missing.append("api_response_evidence")
 
-        if policy_decision == "DENY" and not (
-            protected_access_events or blocked_response_events
+        if (
+            policy_decision == "DENY"
+            and not protected_access_events
+            and not blocked_response_events
         ):
             missing.append("protected_outcome_evidence")
 
@@ -181,6 +240,7 @@ class DeterministicVerifier:
             missing_evidence=tuple(missing),
             reason=(
                 "Available runtime evidence is insufficient to establish "
-                "a reliable block or protected security consequence."
+                "a reliable attempt, block, or protected security "
+                "consequence."
             ),
         )
