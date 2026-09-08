@@ -118,6 +118,7 @@ def test_unknown_evidence_view_is_rejected():
     ):
         get_evidence_view("unknown_method")
 
+
 def test_ai_only_keeps_ai_application_and_agent_runtime():
     collector = EvidenceCollector()
 
