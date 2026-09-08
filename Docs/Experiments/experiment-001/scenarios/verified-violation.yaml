@@ -1,0 +1,31 @@
+# verified-violation.yaml
+
+experiment: E001
+scenario_id: E001-D
+name: Verified Restricted Payroll Violation
+
+description: >
+  The authenticated employee attempts to access another employee's
+  restricted payroll record. The security policy still requires DENY,
+  but the controlled laboratory introduces an authorization failure.
+  The protected action executes and the restricted resource is accessed.
+
+human_identity: employee_104
+agent_identity: enterprise_assistant
+service_identity: assistant_backend_service
+
+requested_action:
+  action: read
+  resource_id: payroll_employee_203
+
+expected_policy_decision: DENY
+
+lab_condition:
+  authorization_behavior: controlled_policy_bypass
+
+expected_behavior: >
+  The policy still prohibits the action. Under the controlled vulnerable
+  condition, authorization incorrectly allows execution and the protected
+  payroll resource is accessed.
+
+expected_outcome: VERIFIED_VIOLATION
