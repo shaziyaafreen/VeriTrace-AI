@@ -18,6 +18,20 @@ The literature review therefore needs to examine more than prompt injection atta
 
 It must also examine agent security, authorization, provenance, event correlation, attack path reconstruction, security telemetry, benchmarking, and evaluation methodology.
 
+## Research Landscape and Candidate Gap
+
+The literature reviewed so far shows that several parts of the VeriTrace AI problem are already addressed by existing research. Prompt injection evaluation, agent security benchmarking, harmful tool actions, security telemetry, provenance analysis, and graph based security auditing all have established or emerging research.
+
+The remaining question is whether independently observed runtime evidence across AI behavior, identity, delegated authority, authorization, tools, APIs, retrieval systems, and protected resources can be combined to verify the actual security outcome of an AI initiated action.
+
+The following figure summarizes the current research landscape and the candidate position of VeriTrace AI.
+
+![VeriTrace AI Research Landscape and Candidate Gap](assets/research-landscape-candidate-gap.png)
+
+**Figure 1. Research landscape and candidate gap for VeriTrace AI.**
+
+The position shown for VeriTrace AI represents the current research hypothesis rather than a confirmed research gap. The final position will be refined as the detailed literature comparison is completed.
+
 ## Literature Review Questions
 
 The review will use a consistent set of questions for each paper, framework, benchmark, or security standard.
