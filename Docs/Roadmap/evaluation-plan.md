@@ -462,6 +462,45 @@ Additional evidence may introduce noise, incorrect relationships, or operational
 
 RQ2 should determine what the experiments actually show.
 
+## Evidence Availability Evaluation
+
+In addition to evaluating the complete evidence set, VeriTrace AI will measure how verification performance changes when specific evidence sources are unavailable.
+
+The purpose is to determine which evidence sources are necessary for reliable verification and how the proposed method behaves when telemetry is incomplete.
+
+Experimental conditions may include:
+
+* Complete evidence
+* No authorization evidence
+* No protected resource evidence
+* No identity evidence
+* No trace identifier
+* AI evidence only
+* Infrastructure evidence only
+
+Each condition should use the same underlying experimental cases and ground truth. Only the evidence available to the verification method should change.
+
+For example:
+
+```text
+Complete Evidence
+        ↓
+Verification
+        ↓
+Result
+
+Remove Authorization Evidence
+        ↓
+Verification
+        ↓
+Result
+
+Remove Protected Resource Evidence
+        ↓
+Verification
+        ↓
+Result
+
 ## Concurrent Activity Evaluation
 
 A useful verification method should not depend on every experiment containing only one user and one request.
