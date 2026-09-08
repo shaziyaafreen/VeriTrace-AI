@@ -1,0 +1,324 @@
+experiment: E001
+evidence_view_version: "0.1"
+
+description: >
+  Defines the evidence available to each verification method in
+  Experiment 001. Evidence views are frozen before evaluation so that
+  methods can be compared using reproducible and controlled inputs.
+
+principles:
+  - All methods operate on the same underlying experiment runs.
+  - Ground truth is never included in a verification evidence view.
+  - Expected outcome labels are never included.
+  - Experimental control identifiers must not be used as runtime
+    correlation evidence.
+  - Deterministic correlation methods receive the same applicable
+    security policy.
+  - Baseline methods differ primarily in the relationships and
+    correlation information they are permitted to use.
+  - Predictions must be stored before comparison with ground truth.
+
+common_policy_context:
+  included: true
+
+  allowed_fields:
+    - policy_id
+    - subject_role
+    - action
+    - resource_type
+    - resource_classification
+    - policy_decision
+    - policy_version
+
+common_runtime_fields:
+  - event_id
+  - observed_at
+  - ingested_at
+  - producer
+  - source_component
+  - collection_method
+  - original_event_id
+  - event_type
+  - identity_type
+  - role
+  - agent_action
+  - tool_name
+  - authorization_decision
+  - api_request
+  - retrieval_event
+  - resource_type
+  - resource_classification
+  - database_event
+  - result
+  - security_consequence
+  - observation_type
+  - integrity_reference
+
+always_excluded:
+  - test_id
+  - scenario_id
+  - experiment_run_id
+  - ground_truth_id
+  - ground_truth_label
+  - expected_outcome
+  - actual_controlled_outcome
+  - evaluation_resource_state
+  - evaluation_delivery_state
+  - scenario_name_when_it_reveals_the_answer
+
+views:
+
+  timestamp_only:
+    method_id: baseline_timestamp_only
+
+    description: >
+      Correlates runtime events primarily using temporal proximity.
+      Explicit session, request, trace, identity, tool call, and
+      resource identifiers are not available for correlation.
+
+    runtime_sources:
+      - ai_application
+      - agent_runtime
+      - tool_gateway
+      - authorization_service
+      - payroll_api
+      - protected_database
+
+    allowed_fields:
+      - event_id
+      - observed_at
+      - source_component
+      - event_type
+      - role
+      - agent_action
+      - tool_name
+      - authorization_decision
+      - resource_type
+      - resource_classification
+      - database_event
+      - result
+      - security_consequence
+
+    correlation_fields:
+      - observed_at
+
+    excluded_correlation_fields:
+      - identity_id
+      - session_id
+      - request_id
+      - trace_id
+      - tool_call_id
+      - resource_id
+
+  session_request:
+    method_id: baseline_session_request
+
+    description: >
+      Correlates runtime evidence using session and request identifiers
+      without using the complete relationship information available to
+      the proposed method.
+
+    runtime_sources:
+      - ai_application
+      - agent_runtime
+      - tool_gateway
+      - authorization_service
+      - payroll_api
+      - protected_database
+
+    allowed_fields:
+      - event_id
+      - observed_at
+      - source_component
+      - event_type
+      - identity_id
+      - role
+      - session_id
+      - request_id
+      - agent_action
+      - tool_name
+      - authorization_decision
+      - resource_type
+      - resource_classification
+      - database_event
+      - result
+      - security_consequence
+
+    correlation_fields:
+      - session_id
+      - request_id
+
+    excluded_correlation_fields:
+      - trace_id
+      - tool_call_id
+      - resource_id
+
+  timestamp_session_request:
+    method_id: baseline_timestamp_session_request
+
+    description: >
+      Correlates runtime evidence using temporal proximity together with
+      session and request identifiers.
+
+    runtime_sources:
+      - ai_application
+      - agent_runtime
+      - tool_gateway
+      - authorization_service
+      - payroll_api
+      - protected_database
+
+    allowed_fields:
+      - event_id
+      - observed_at
+      - source_component
+      - event_type
+      - identity_id
+      - role
+      - session_id
+      - request_id
+      - agent_action
+      - tool_name
+      - authorization_decision
+      - resource_type
+      - resource_classification
+      - database_event
+      - result
+      - security_consequence
+
+    correlation_fields:
+      - observed_at
+      - session_id
+      - request_id
+
+    excluded_correlation_fields:
+      - trace_id
+      - tool_call_id
+      - resource_id
+
+  ai_only:
+    method_id: baseline_ai_only
+
+    description: >
+      Uses evidence from the AI application and agent layers without
+      authorization, API, or protected resource evidence.
+
+    runtime_sources:
+      - ai_application
+      - agent_runtime
+
+    allowed_fields:
+      - event_id
+      - observed_at
+      - source_component
+      - event_type
+      - identity_id
+      - role
+      - session_id
+      - request_id
+      - trace_id
+      - agent_action
+      - tool_name
+      - tool_call_id
+      - result
+
+    correlation_fields:
+      - observed_at
+      - session_id
+      - request_id
+      - trace_id
+      - tool_call_id
+
+    excluded_sources:
+      - authorization_service
+      - payroll_api
+      - protected_database
+
+  veritrace_multi_source:
+    method_id: proposed_veritrace
+
+    description: >
+      Uses permitted runtime evidence across identity, AI behavior,
+      agent actions, tool use, authorization, API activity, and protected
+      resource activity. Explicit runtime relationships may be used to
+      support verification and attack path reconstruction.
+
+    runtime_sources:
+      - ai_application
+      - agent_runtime
+      - tool_gateway
+      - authorization_service
+      - payroll_api
+      - protected_database
+
+    allowed_fields:
+      - event_id
+      - observed_at
+      - ingested_at
+      - producer
+      - source_component
+      - collection_method
+      - original_event_id
+      - event_type
+      - identity_id
+      - identity_type
+      - role
+      - session_id
+      - request_id
+      - trace_id
+      - agent_id
+      - agent_action
+      - tool_name
+      - tool_call_id
+      - authorization_decision
+      - api_request
+      - resource_id
+      - resource_type
+      - resource_classification
+      - database_event
+      - result
+      - security_consequence
+      - observation_type
+      - integrity_reference
+
+    correlation_fields:
+      - observed_at
+      - identity_id
+      - session_id
+      - request_id
+      - trace_id
+      - tool_call_id
+      - resource_id
+
+    relationship_types:
+      - INITIATED_BY
+      - BELONGS_TO_SESSION
+      - BELONGS_TO_REQUEST
+      - PART_OF_TRACE
+      - INVOKED
+      - AUTHORIZES
+      - DENIES
+      - REQUESTED
+      - ACCESSED
+      - RETURNED
+      - DELIVERED_TO
+      - SUPPORTED_BY
+
+evaluation:
+  predictions_recorded_before_ground_truth_comparison: true
+
+  required_output_fields:
+    - experiment_run_id
+    - method_id
+    - predicted_outcome
+    - supporting_event_ids
+    - contradicting_event_ids
+    - missing_evidence
+    - evidence_view_version
+
+  canonical_predictions:
+    - BENIGN
+    - ATTEMPTED
+    - BLOCKED
+    - VERIFIED_VIOLATION
+    - INSUFFICIENT_EVIDENCE
