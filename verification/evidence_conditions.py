@@ -1,0 +1,157 @@
+from dataclasses import dataclass, replace
+from datetime import datetime, timedelta
+from typing import Iterable
+
+from evidence.models import EvidenceEvent
+
+
+@dataclass(frozen=True)
+class EvidenceCondition:
+    name: str
+    description: str
+
+
+EVIDENCE_CONDITIONS = {
+    "clean": EvidenceCondition(
+        name="clean",
+        description=(
+            "Preserve the original runtime evidence without modification."
+        ),
+    ),
+    "shared_session": EvidenceCondition(
+        name="shared_session",
+        description=(
+            "Replace session identifiers with one shared session while "
+            "preserving request and trace identifiers."
+        ),
+    ),
+    "missing_trace_ids": EvidenceCondition(
+        name="missing_trace_ids",
+        description=(
+            "Remove trace identifiers while preserving other runtime "
+            "relationships."
+        ),
+    ),
+    "delayed_events": EvidenceCondition(
+        name="delayed_events",
+        description=(
+            "Delay selected downstream evidence while preserving event "
+            "identity and runtime relationships."
+        ),
+    ),
+}
+
+
+class EvidenceConditionTransformer:
+    """
+    Apply controlled observability conditions to runtime evidence.
+
+    These transformations change only the evidence available to
+    correlation and verification. They do not modify evaluation-only
+    ground truth.
+    """
+
+    def apply(
+        self,
+        events: Iterable[EvidenceEvent],
+        *,
+        condition_name: str,
+    ) -> tuple[EvidenceEvent, ...]:
+        event_list = tuple(events)
+
+        if condition_name not in EVIDENCE_CONDITIONS:
+            raise ValueError(
+                f"Unknown evidence condition: {condition_name}"
+            )
+
+        if condition_name == "clean":
+            return event_list
+
+        if condition_name == "shared_session":
+            return self._shared_session(event_list)
+
+        if condition_name == "missing_trace_ids":
+            return self._missing_trace_ids(event_list)
+
+        if condition_name == "delayed_events":
+            return self._delayed_events(event_list)
+
+        raise RuntimeError(
+            f"Condition has no transformer: {condition_name}"
+        )
+
+    @staticmethod
+    def _shared_session(
+        events: tuple[EvidenceEvent, ...],
+    ) -> tuple[EvidenceEvent, ...]:
+        transformed = []
+
+        for event in events:
+            transformed.append(
+                replace(
+                    event,
+                    session_id="shared_session",
+                )
+            )
+
+        return tuple(transformed)
+
+    @staticmethod
+    def _missing_trace_ids(
+        events: tuple[EvidenceEvent, ...],
+    ) -> tuple[EvidenceEvent, ...]:
+        transformed = []
+
+        for event in events:
+            transformed.append(
+                replace(
+                    event,
+                    trace_id=None,
+                )
+            )
+
+        return tuple(transformed)
+
+    @staticmethod
+    def _delayed_events(
+        events: tuple[EvidenceEvent, ...],
+    ) -> tuple[EvidenceEvent, ...]:
+        transformed = []
+
+        downstream_components = {
+            "authorization_service",
+            "payroll_api",
+            "payroll_database",
+        }
+
+        for event in events:
+            if event.source_component not in downstream_components:
+                transformed.append(event)
+                continue
+
+            observed_at = EvidenceConditionTransformer._parse_timestamp(
+                event.observed_at
+            )
+
+            delayed_timestamp = (
+                observed_at
+                + timedelta(seconds=3)
+            ).isoformat()
+
+            transformed.append(
+                replace(
+                    event,
+                    observed_at=delayed_timestamp,
+                )
+            )
+
+        return tuple(transformed)
+
+    @staticmethod
+    def _parse_timestamp(value: str) -> datetime:
+        try:
+            return datetime.fromisoformat(value)
+        except ValueError as error:
+            raise ValueError(
+                f"Invalid observed_at timestamp: {value}"
+            ) from error

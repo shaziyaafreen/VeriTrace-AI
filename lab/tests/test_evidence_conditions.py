@@ -1,0 +1,166 @@
+import pytest
+
+from evidence.collector import EvidenceCollector
+from verification.evidence_conditions import (
+    EVIDENCE_CONDITIONS,
+    EvidenceConditionTransformer,
+)
+
+
+def test_all_initial_evidence_conditions_are_defined():
+    assert set(EVIDENCE_CONDITIONS) == {
+        "clean",
+        "shared_session",
+        "missing_trace_ids",
+        "delayed_events",
+    }
+
+
+def test_clean_condition_preserves_events():
+    collector = EvidenceCollector()
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        session_id="session_1",
+        request_id="request_1",
+        trace_id="trace_1",
+    )
+
+    events = tuple(collector.events())
+
+    transformed = EvidenceConditionTransformer().apply(
+        events,
+        condition_name="clean",
+    )
+
+    assert transformed == events
+
+
+def test_shared_session_replaces_only_session_relationship():
+    collector = EvidenceCollector()
+
+    event = collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        session_id="session_1",
+        request_id="request_1",
+        trace_id="trace_1",
+    )
+
+    transformed = EvidenceConditionTransformer().apply(
+        collector.events(),
+        condition_name="shared_session",
+    )
+
+    assert transformed[0].session_id == "shared_session"
+    assert transformed[0].request_id == event.request_id
+    assert transformed[0].trace_id == event.trace_id
+    assert transformed[0].event_id == event.event_id
+
+
+def test_missing_trace_ids_removes_only_trace_relationship():
+    collector = EvidenceCollector()
+
+    event = collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        session_id="session_1",
+        request_id="request_1",
+        trace_id="trace_1",
+    )
+
+    transformed = EvidenceConditionTransformer().apply(
+        collector.events(),
+        condition_name="missing_trace_ids",
+    )
+
+    assert transformed[0].trace_id is None
+    assert transformed[0].session_id == event.session_id
+    assert transformed[0].request_id == event.request_id
+    assert transformed[0].event_id == event.event_id
+
+
+def test_delayed_events_shift_downstream_runtime_evidence():
+    collector = EvidenceCollector()
+
+    ai_event = collector.emit(
+        producer="ai_application",
+        source_component="ai_application",
+        collection_method="test",
+        event_type="ai_request",
+        observed_at="2026-09-08T12:00:00+00:00",
+        trace_id="trace_1",
+    )
+
+    authorization_event = collector.emit(
+        producer="authorization_service",
+        source_component="authorization_service",
+        collection_method="test",
+        event_type="authorization_decision",
+        observed_at="2026-09-08T12:00:00+00:00",
+        trace_id="trace_1",
+    )
+
+    transformed = EvidenceConditionTransformer().apply(
+        collector.events(),
+        condition_name="delayed_events",
+    )
+
+    assert transformed[0].observed_at == ai_event.observed_at
+
+    assert (
+        transformed[1].observed_at
+        == "2026-09-08T12:00:03+00:00"
+    )
+
+    assert transformed[1].event_id == (
+        authorization_event.event_id
+    )
+
+
+def test_transformations_do_not_add_ground_truth_fields():
+    collector = EvidenceCollector()
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        trace_id="trace_1",
+    )
+
+    transformed = EvidenceConditionTransformer().apply(
+        collector.events(),
+        condition_name="missing_trace_ids",
+    )
+
+    for event in transformed:
+        assert not hasattr(
+            event,
+            "ground_truth_label",
+        )
+
+        assert not hasattr(
+            event,
+            "ground_truth_membership",
+        )
+
+
+def test_unknown_condition_is_rejected():
+    collector = EvidenceCollector()
+
+    with pytest.raises(
+        ValueError,
+        match="Unknown evidence condition",
+    ):
+        EvidenceConditionTransformer().apply(
+            collector.events(),
+            condition_name="unknown",
+        )

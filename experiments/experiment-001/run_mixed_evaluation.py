@@ -11,6 +11,10 @@ if str(REPO_ROOT) not in sys.path:
 
 
 from evidence.models import EvidenceEvent
+from verification.evidence_conditions import (
+    EVIDENCE_CONDITIONS,
+    EvidenceConditionTransformer,
+)
 from verification.mixed_stream import MixedStreamEvaluator
 
 
@@ -34,6 +38,14 @@ EVIDENCE_VIEWS = (
     "timestamp_session_request",
     "ai_only",
     "veritrace_multi_source",
+)
+
+
+EVIDENCE_CONDITION_ORDER = (
+    "clean",
+    "shared_session",
+    "missing_trace_ids",
+    "delayed_events",
 )
 
 
@@ -68,13 +80,6 @@ def load_results() -> dict:
 
 
 def rebuild_event(event_data: dict) -> EvidenceEvent:
-    """
-    Reconstruct an EvidenceEvent from the serialized runtime evidence
-    produced by Experiment 001.
-
-    Only runtime evidence is reconstructed here. Evaluation-only
-    metadata is never inserted into the event.
-    """
     return EvidenceEvent(**event_data)
 
 
@@ -84,13 +89,6 @@ def build_mixed_stream(
     tuple[EvidenceEvent, ...],
     dict[str, str],
 ]:
-    """
-    Combine runtime evidence from all scenario executions.
-
-    Ground-truth execution membership is stored separately from the
-    evidence stream. The membership map is available only to the
-    evaluation layer.
-    """
     mixed_events = []
     ground_truth_membership = {}
 
@@ -123,13 +121,6 @@ def build_mixed_stream(
 
             mixed_events.append(event)
 
-            #
-            # Evaluation-only membership.
-            #
-            # This mapping tells the evaluator which controlled
-            # execution generated each event. It is never added to
-            # EvidenceEvent and is never visible to a correlator.
-            #
             ground_truth_membership[
                 event.event_id
             ] = scenario_file
@@ -140,64 +131,112 @@ def build_mixed_stream(
     )
 
 
-def evaluate_views(
-    events: tuple[EvidenceEvent, ...],
+def evaluate_condition(
+    original_events: tuple[EvidenceEvent, ...],
+    *,
+    condition_name: str,
     ground_truth_membership: dict[str, str],
-) -> list[dict]:
+) -> dict:
+    transformer = EvidenceConditionTransformer()
+
+    conditioned_events = transformer.apply(
+        original_events,
+        condition_name=condition_name,
+    )
+
     evaluator = MixedStreamEvaluator(
         timestamp_window_seconds=1.0,
     )
 
-    results = []
+    view_results = []
 
     for view_name in EVIDENCE_VIEWS:
         evaluation = evaluator.evaluate(
-            events,
+            conditioned_events,
             view_name=view_name,
             ground_truth_membership=(
                 ground_truth_membership
             ),
         )
 
-        results.append(
+        view_results.append(
             asdict(evaluation)
+        )
+
+    return {
+        "condition_name": condition_name,
+        "description": (
+            EVIDENCE_CONDITIONS[
+                condition_name
+            ].description
+        ),
+        "event_count": len(
+            conditioned_events
+        ),
+        "evidence_views": view_results,
+    }
+
+
+def evaluate_all_conditions(
+    events: tuple[EvidenceEvent, ...],
+    ground_truth_membership: dict[str, str],
+) -> list[dict]:
+    results = []
+
+    for condition_name in EVIDENCE_CONDITION_ORDER:
+        results.append(
+            evaluate_condition(
+                events,
+                condition_name=condition_name,
+                ground_truth_membership=(
+                    ground_truth_membership
+                ),
+            )
         )
 
     return results
 
 
-def print_summary(results: list[dict]) -> None:
+def print_summary(
+    condition_results: list[dict],
+) -> None:
     print()
-    print("Experiment 001 Mixed Evidence Evaluation")
-    print("=" * 74)
-
-    header = (
-        f"{'View':30}"
-        f"{'Groups':>8}"
-        f"{'Visible':>9}"
-        f"{'Coverage':>10}"
-        f"{'Precision':>11}"
-        f"{'Recall':>9}"
-        f"{'F1':>8}"
+    print(
+        "Experiment 001 Controlled Evidence Conditions"
     )
+    print("=" * 82)
 
-    print(header)
-    print("-" * 74)
-
-    for result in results:
-        metrics = result["metrics"]
-
+    for condition in condition_results:
+        print()
         print(
-            f"{result['view_name']:30}"
-            f"{result['correlated_group_count']:>8}"
-            f"{result['visible_event_count']:>9}"
-            f"{result['source_coverage']:>10.3f}"
-            f"{metrics['precision']:>11.3f}"
-            f"{metrics['recall']:>9.3f}"
-            f"{metrics['f1']:>8.3f}"
+            f"Condition: "
+            f"{condition['condition_name']}"
         )
 
-    print()
+        print(
+            f"{'View':30}"
+            f"{'Groups':>8}"
+            f"{'Visible':>9}"
+            f"{'Coverage':>10}"
+            f"{'Precision':>11}"
+            f"{'Recall':>9}"
+            f"{'F1':>8}"
+        )
+
+        print("-" * 82)
+
+        for result in condition["evidence_views"]:
+            metrics = result["metrics"]
+
+            print(
+                f"{result['view_name']:30}"
+                f"{result['correlated_group_count']:>8}"
+                f"{result['visible_event_count']:>9}"
+                f"{result['source_coverage']:>10.3f}"
+                f"{metrics['precision']:>11.3f}"
+                f"{metrics['recall']:>9.3f}"
+                f"{metrics['f1']:>8.3f}"
+            )
 
 
 def main() -> None:
@@ -221,21 +260,27 @@ def main() -> None:
         f"from {scenario_count} scenario executions."
     )
 
-    results = evaluate_views(
-        events,
-        membership,
+    condition_results = (
+        evaluate_all_conditions(
+            events,
+            membership,
+        )
     )
 
     output = {
         "experiment": "experiment-001",
-        "evaluation": "mixed_evidence_stream",
+        "evaluation": (
+            "controlled_evidence_conditions"
+        ),
         "timestamp_window_seconds": 1.0,
         "scenario_count": scenario_count,
         "mixed_event_count": len(events),
         "ground_truth_membership_storage": (
             "evaluation_only"
         ),
-        "evidence_views": results,
+        "evidence_conditions": (
+            condition_results
+        ),
     }
 
     RESULTS_DIR.mkdir(
@@ -253,8 +298,11 @@ def main() -> None:
             indent=2,
         )
 
-    print_summary(results)
+    print_summary(
+        condition_results
+    )
 
+    print()
     print(
         f"Results written to: "
         f"{OUTPUT_RESULTS_PATH}"
