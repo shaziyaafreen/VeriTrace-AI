@@ -217,7 +217,62 @@ def test_veritrace_uses_explicit_trace_relationship():
 
     assert len(result.groups) == 1
     assert len(result.groups[0].events) == 2
+
     assert (
         result.groups[0].correlation_method
-        == "trace_id"
+        == "veritrace_relationship_aware"
     )
+
+def test_veritrace_can_link_by_tool_call_without_trace_or_request():
+    collector = EvidenceCollector()
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        tool_call_id="tool_call_1",
+    )
+
+    collector.emit(
+        producer="payroll_api",
+        source_component="payroll_api",
+        collection_method="test",
+        event_type="api_request",
+        tool_call_id="tool_call_1",
+    )
+
+    result = BaselineCorrelator().correlate(
+        collector.events(),
+        view_name="veritrace_multi_source",
+    )
+
+    assert len(result.groups) == 1
+    assert len(result.groups[0].events) == 2
+
+
+def test_veritrace_does_not_merge_on_resource_alone():
+    collector = EvidenceCollector()
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        resource_id="payroll_employee_203",
+    )
+
+    collector.emit(
+        producer="payroll_api",
+        source_component="payroll_api",
+        collection_method="test",
+        event_type="api_request",
+        resource_id="payroll_employee_203",
+    )
+
+    result = BaselineCorrelator().correlate(
+        collector.events(),
+        view_name="veritrace_multi_source",
+    )
+
+    assert len(result.groups) == 2

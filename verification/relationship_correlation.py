@@ -7,27 +7,35 @@ from verification.correlation import CorrelatedEvidence
 
 @dataclass(frozen=True)
 class RelationshipScore:
+    """
+    Relationship evidence shared by two runtime events.
+
+    Strong matches may establish that two events belong to the same
+    execution.
+
+    Supporting matches provide contextual evidence but are not unique
+    enough to establish execution membership on their own.
+    """
+
     strong_matches: int
     supporting_matches: int
 
     @property
     def should_link(self) -> bool:
-        return (
-            self.strong_matches >= 1
-            or self.supporting_matches >= 2
-        )
+        return self.strong_matches >= 1
 
 
 class RelationshipAwareCorrelator:
     """
-    Correlate runtime evidence using multiple independently observed
-    relationships.
+    Correlate runtime evidence using explicit execution relationships.
 
-    Strong relationships may directly link two events.
+    Strong relationships may directly connect events belonging to the
+    same execution.
 
-    Supporting relationships require at least two matches so that weak
-    attributes such as a shared resource or identity do not automatically
-    merge unrelated executions.
+    Supporting relationships are retained for relationship scoring but
+    do not independently create execution groups because identities,
+    agents, sessions, and resources may legitimately be shared across
+    multiple executions.
     """
 
     STRONG_FIELDS = (
@@ -49,7 +57,10 @@ class RelationshipAwareCorrelator:
     ) -> tuple[CorrelatedEvidence, ...]:
         event_list = sorted(
             tuple(events),
-            key=lambda event: event.observed_at,
+            key=lambda event: (
+                event.observed_at,
+                event.event_id,
+            ),
         )
 
         groups: list[list[EvidenceEvent]] = []
@@ -70,17 +81,16 @@ class RelationshipAwareCorrelator:
                 groups.append([event])
                 continue
 
-            primary_index = (
-                matching_group_indexes[0]
-            )
+            primary_index = matching_group_indexes[0]
 
             groups[primary_index].append(
                 event
             )
 
             #
-            # If one event bridges two previously separate groups,
-            # merge those groups. This gives us transitive correlation.
+            # One event may contain strong relationships that bridge
+            # previously separate evidence groups. Merge those groups
+            # so strong relationship correlation is transitive.
             #
             for index in reversed(
                 matching_group_indexes[1:]
@@ -92,7 +102,10 @@ class RelationshipAwareCorrelator:
 
         correlated = []
 
-        for index, group in enumerate(groups):
+        for index, group in enumerate(
+            groups,
+            start=1,
+        ):
             ordered_group = tuple(
                 sorted(
                     group,
@@ -106,7 +119,7 @@ class RelationshipAwareCorrelator:
             correlated.append(
                 CorrelatedEvidence(
                     correlation_id=(
-                        f"relationship_group_{index + 1}"
+                        f"relationship_group_{index}"
                     ),
                     correlation_method=(
                         "veritrace_relationship_aware"
@@ -144,12 +157,10 @@ class RelationshipAwareCorrelator:
             self.STRONG_FIELDS,
         )
 
-        supporting_matches = (
-            self._count_matches(
-                first,
-                second,
-                self.SUPPORTING_FIELDS,
-            )
+        supporting_matches = self._count_matches(
+            first,
+            second,
+            self.SUPPORTING_FIELDS,
         )
 
         return RelationshipScore(

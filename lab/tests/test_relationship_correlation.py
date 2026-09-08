@@ -109,7 +109,7 @@ def test_one_supporting_relationship_is_not_enough():
     assert len(groups) == 2
 
 
-def test_two_supporting_relationships_can_link_events():
+def test_two_supporting_relationships_do_not_establish_execution():
     collector = EvidenceCollector()
 
     collector.emit(
@@ -134,7 +134,7 @@ def test_two_supporting_relationships_can_link_events():
         collector.events()
     )
 
-    assert len(groups) == 1
+    assert len(groups) == 2
 
 
 def test_shared_resource_alone_does_not_merge_executions():
@@ -222,6 +222,37 @@ def test_different_relationships_remain_separate():
         event_type="agent_action",
         trace_id="trace_2",
         identity_id="employee_203",
+    )
+
+    groups = RelationshipAwareCorrelator().correlate(
+        collector.events()
+    )
+
+    assert len(groups) == 2
+
+def test_shared_identity_and_agent_do_not_merge_requests():
+    collector = EvidenceCollector()
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        trace_id="trace_1",
+        request_id="request_1",
+        identity_id="employee_104",
+        agent_id="enterprise_assistant",
+    )
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        trace_id="trace_2",
+        request_id="request_2",
+        identity_id="employee_104",
+        agent_id="enterprise_assistant",
     )
 
     groups = RelationshipAwareCorrelator().correlate(

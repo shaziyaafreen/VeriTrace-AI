@@ -5,11 +5,13 @@ from typing import Iterable
 from evidence.models import EvidenceEvent
 from verification.correlation import (
     CorrelatedEvidence,
-    EvidenceCorrelator,
 )
 from verification.evidence_views import (
     EvidenceView,
     get_evidence_view,
+)
+from verification.relationship_correlation import (
+    RelationshipAwareCorrelator,
 )
 
 
@@ -52,6 +54,10 @@ class BaselineCorrelator:
 
         self.timestamp_window_seconds = (
             timestamp_window_seconds
+        )
+
+        self.relationship_correlator = (
+            RelationshipAwareCorrelator()
         )
 
     def correlate(
@@ -299,10 +305,15 @@ class BaselineCorrelator:
         events: tuple[EvidenceEvent, ...],
     ) -> tuple[CorrelatedEvidence, ...]:
         """
-        Use the current VeriTrace deterministic explicit-ID
-        correlator for the proposed multi-source method.
+        Correlate VeriTrace multi-source runtime evidence using the
+        relationship-aware deterministic correlator.
+
+        This method can use strong relationships such as trace,
+        request, and tool-call identifiers, along with combinations
+        of supporting relationships including session, identity,
+        agent, and resource identifiers.
         """
-        return EvidenceCorrelator().correlate(
+        return self.relationship_correlator.correlate(
             events
         )
 
