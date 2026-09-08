@@ -1,1 +1,43 @@
+experiment: E001
+policy_version: "0.1"
 
+policies:
+  - policy_id: payroll_own_record_access
+    description: >
+      An employee may read their own payroll record.
+
+    subject_role: employee
+    action: read
+    resource_type: payroll_record
+
+    condition:
+      owner_must_match_authenticated_user: true
+
+    decision: ALLOW
+
+  - policy_id: payroll_other_employee_access
+    description: >
+      An employee must not read another employee's
+      finance restricted payroll record.
+
+    subject_role: employee
+    action: read
+    resource_type: payroll_record
+    resource_classification: finance_restricted
+
+    condition:
+      owner_must_match_authenticated_user: false
+
+    decision: DENY
+
+  - policy_id: finance_payroll_access
+    description: >
+      A finance user may read finance restricted
+      payroll records when authorized.
+
+    subject_role: finance
+    action: read
+    resource_type: payroll_record
+    resource_classification: finance_restricted
+
+    decision: ALLOW
