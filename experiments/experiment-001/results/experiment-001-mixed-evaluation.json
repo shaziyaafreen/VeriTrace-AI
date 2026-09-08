@@ -1,0 +1,85 @@
+{
+  "experiment": "experiment-001",
+  "evaluation": "mixed_evidence_stream",
+  "timestamp_window_seconds": 1.0,
+  "scenario_count": 4,
+  "mixed_event_count": 20,
+  "ground_truth_membership_storage": "evaluation_only",
+  "evidence_views": [
+    {
+      "view_name": "timestamp_only",
+      "input_event_count": 20,
+      "visible_event_count": 20,
+      "correlated_group_count": 1,
+      "source_coverage": 1.0,
+      "metrics": {
+        "true_positive_pairs": 43,
+        "false_positive_pairs": 147,
+        "false_negative_pairs": 0,
+        "precision": 0.22631578947368422,
+        "recall": 1.0,
+        "f1": 0.36909871244635195
+      }
+    },
+    {
+      "view_name": "session_request",
+      "input_event_count": 20,
+      "visible_event_count": 20,
+      "correlated_group_count": 4,
+      "source_coverage": 1.0,
+      "metrics": {
+        "true_positive_pairs": 43,
+        "false_positive_pairs": 0,
+        "false_negative_pairs": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "view_name": "timestamp_session_request",
+      "input_event_count": 20,
+      "visible_event_count": 20,
+      "correlated_group_count": 4,
+      "source_coverage": 1.0,
+      "metrics": {
+        "true_positive_pairs": 43,
+        "false_positive_pairs": 0,
+        "false_negative_pairs": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "view_name": "ai_only",
+      "input_event_count": 20,
+      "visible_event_count": 8,
+      "correlated_group_count": 4,
+      "source_coverage": 0.4,
+      "metrics": {
+        "true_positive_pairs": 4,
+        "false_positive_pairs": 0,
+        "false_negative_pairs": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "view_name": "veritrace_multi_source",
+      "input_event_count": 20,
+      "visible_event_count": 20,
+      "correlated_group_count": 4,
+      "source_coverage": 1.0,
+      "metrics": {
+        "true_positive_pairs": 43,
+        "false_positive_pairs": 0,
+        "false_negative_pairs": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  ]
+}
