@@ -41,6 +41,7 @@ class RelationshipAwareCorrelator:
     STRONG_FIELDS = (
         "trace_id",
         "request_id",
+	"agent_run_id",
         "tool_call_id",
     )
 

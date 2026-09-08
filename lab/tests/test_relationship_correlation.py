@@ -260,3 +260,65 @@ def test_shared_identity_and_agent_do_not_merge_requests():
     )
 
     assert len(groups) == 2
+
+def test_agent_run_id_links_ai_request_to_agent_action():
+    collector = EvidenceCollector()
+
+    collector.emit(
+        producer="ai_application",
+        source_component="ai_application",
+        collection_method="test",
+        event_type="ai_request",
+        agent_run_id="agent_run_1",
+    )
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        agent_run_id="agent_run_1",
+        tool_call_id="tool_call_1",
+    )
+
+    groups = RelationshipAwareCorrelator().correlate(
+        collector.events()
+    )
+
+    assert len(groups) == 1
+    assert len(groups[0].events) == 2
+
+def test_agent_run_and_tool_call_form_transitive_runtime_path():
+    collector = EvidenceCollector()
+
+    collector.emit(
+        producer="ai_application",
+        source_component="ai_application",
+        collection_method="test",
+        event_type="ai_request",
+        agent_run_id="agent_run_1",
+    )
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        agent_run_id="agent_run_1",
+        tool_call_id="tool_call_1",
+    )
+
+    collector.emit(
+        producer="payroll_api",
+        source_component="payroll_api",
+        collection_method="test",
+        event_type="api_request",
+        tool_call_id="tool_call_1",
+    )
+
+    groups = RelationshipAwareCorrelator().correlate(
+        collector.events()
+    )
+
+    assert len(groups) == 1
+    assert len(groups[0].events) == 3

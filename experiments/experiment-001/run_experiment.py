@@ -149,6 +149,7 @@ def build_runtime_ids() -> dict[str, str]:
         "session_id": f"session_{token}",
         "request_id": f"request_{token}",
         "trace_id": f"trace_{token}",
+        "agent_run_id": f"agent_run_{token}",
         "tool_call_id": f"tool_{token}",
     }
 
@@ -325,9 +326,9 @@ def run_scenario(path: Path) -> dict:
     #
     # AI application and agent runtime evidence
     #
-    # These events represent upstream runtime observations. They do
-    # not contain expected outcomes, ground truth, lab conditions, or
-    # other evaluation-only control data.
+    # agent_run_id is a runtime provenance identifier. It links the
+    # AI application request to the corresponding agent execution.
+    # It is not experiment control data or evaluation ground truth.
     #
     agent_id = scenario.get(
         "agent_identity",
@@ -346,6 +347,7 @@ def run_scenario(path: Path) -> dict:
         request_id=runtime_ids["request_id"],
         trace_id=runtime_ids["trace_id"],
         agent_id=agent_id,
+        agent_run_id=runtime_ids["agent_run_id"],
         agent_action=action,
         resource_id=resource_id,
         observation_type="execution",
@@ -363,6 +365,7 @@ def run_scenario(path: Path) -> dict:
         request_id=runtime_ids["request_id"],
         trace_id=runtime_ids["trace_id"],
         agent_id=agent_id,
+        agent_run_id=runtime_ids["agent_run_id"],
         agent_action=action,
         tool_name="payroll_tool",
         tool_call_id=runtime_ids["tool_call_id"],

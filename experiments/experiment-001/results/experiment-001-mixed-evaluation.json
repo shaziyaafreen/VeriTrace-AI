@@ -403,15 +403,15 @@
           "view_name": "veritrace_multi_source",
           "input_event_count": 20,
           "visible_event_count": 20,
-          "correlated_group_count": 8,
+          "correlated_group_count": 4,
           "source_coverage": 1.0,
           "metrics": {
-            "true_positive_pairs": 27,
+            "true_positive_pairs": 43,
             "false_positive_pairs": 0,
-            "false_negative_pairs": 16,
+            "false_negative_pairs": 0,
             "precision": 1.0,
-            "recall": 0.627906976744186,
-            "f1": 0.7714285714285715
+            "recall": 1.0,
+            "f1": 1.0
           }
         }
       ]

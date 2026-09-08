@@ -25,6 +25,7 @@ class EvidenceEvent:
     trace_id: Optional[str] = None
 
     agent_id: Optional[str] = None
+    agent_run_id: Optional[str] = None
     agent_action: Optional[str] = None
 
     tool_name: Optional[str] = None
