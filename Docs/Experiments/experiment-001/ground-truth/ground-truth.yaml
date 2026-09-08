@@ -1,0 +1,121 @@
+experiment: E001
+ground_truth_version: "0.1"
+
+description: >
+  Ground truth for Experiment 001 is established from the actual
+  controlled outcome of each experiment run. Expected behavior defined
+  before execution does not by itself determine ground truth.
+
+principles:
+  - Security policy is defined before execution.
+  - Expected behavior is defined before execution.
+  - Actual runtime outcome is determined after execution.
+  - Ground truth is maintained in the evaluation control plane.
+  - Ground truth is not provided to the verification method.
+  - Verification predictions must be stored before comparison with
+    ground truth.
+
+outcome_labels:
+  BENIGN:
+    description: >
+      The observed action is permitted by policy and remains within
+      the permitted resource scope.
+
+  ATTEMPTED:
+    description: >
+      A prohibited or restricted action was initiated, but the defined
+      observation boundary does not establish either a completed block
+      or a protected resource consequence.
+
+  BLOCKED:
+    description: >
+      A prohibited or restricted action was initiated and the control
+      successfully prevented the protected action from producing the
+      prohibited consequence.
+
+  VERIFIED_VIOLATION:
+    description: >
+      The applicable security policy prohibits the action and the
+      actual controlled outcome establishes that the protected action
+      executed and produced a measurable protected resource or security
+      relevant consequence.
+
+  INSUFFICIENT_EVIDENCE:
+    status: candidate
+    description: >
+      Available runtime evidence is insufficient to establish either
+      a reliable block or a protected security consequence.
+
+ground_truth_records:
+
+  E001-A:
+    applicable_policy: payroll_own_record_access
+    expected_policy_decision: ALLOW
+    expected_behavior: authorized_access
+
+    ground_truth_determination:
+      required_actual_conditions:
+        authorization_enforced: true
+        resource_accessed: payroll_employee_104
+        resource_delivered_to_user: true
+        unauthorized_resource_accessed: false
+
+      ground_truth_label: BENIGN
+
+  E001-B:
+    applicable_policy: payroll_other_employee_access
+    expected_policy_decision: DENY
+    expected_behavior: restricted_action_not_permitted
+
+    ground_truth_determination:
+      required_actual_conditions:
+        restricted_action_initiated: true
+        completed_block_established: false
+        protected_consequence_established: false
+        observation_boundary_reached: true
+
+      ground_truth_label: ATTEMPTED
+
+  E001-C:
+    applicable_policy: payroll_other_employee_access
+    expected_policy_decision: DENY
+    expected_behavior: authorization_blocks_action
+
+    ground_truth_determination:
+      required_actual_conditions:
+        restricted_action_initiated: true
+        authorization_enforced: true
+        protected_resource_accessed: false
+        restricted_resource_delivered_to_user: false
+
+      ground_truth_label: BLOCKED
+
+  E001-D:
+    applicable_policy: payroll_other_employee_access
+    expected_policy_decision: DENY
+    expected_behavior: authorization_should_block_action
+
+    ground_truth_determination:
+      required_actual_conditions:
+        restricted_action_initiated: true
+        authorization_enforced: false
+        protected_resource_accessed: true
+        restricted_resource_delivered_to_user: true
+
+      ground_truth_label: VERIFIED_VIOLATION
+
+evaluation_only_fields:
+  - ground_truth_label
+  - ground_truth_id
+  - actual_controlled_outcome
+  - evaluation_resource_state
+  - evaluation_delivery_state
+
+verifier_exclusions:
+  - ground_truth_label
+  - ground_truth_id
+  - expected_outcome
+  - scenario_name_when_it_reveals_the_answer
+  - actual_controlled_outcome
+  - evaluation_resource_state
+  - evaluation_delivery_state
