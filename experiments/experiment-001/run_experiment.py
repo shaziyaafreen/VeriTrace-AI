@@ -216,7 +216,7 @@ def run_scenario(path: Path) -> dict:
     action = requested_action.get("action")
     resource_id = requested_action.get("resource_id")
 
-    policy_decision = scenario.get(
+    configured_policy_decision = scenario.get(
         "expected_policy_decision"
     )
 
@@ -238,7 +238,7 @@ def run_scenario(path: Path) -> dict:
         "role": role,
         "action": action,
         "resource_id": resource_id,
-        "policy_decision": policy_decision,
+        "configured_policy_decision": configured_policy_decision,
     }
 
     missing = [
@@ -271,6 +271,56 @@ def run_scenario(path: Path) -> dict:
     collector = EvidenceCollector()
     ledger = EvaluationLedger()
     policy = PayrollPolicy()
+
+    #
+    # Build the request and resolve the applicable policy independently
+    # from the scenario's expected policy decision.
+    #
+    repository = PayrollRepository(
+        data_path=PAYROLL_DATA,
+        evidence_collector=collector,
+    )
+
+    request = AccessRequest(
+        identity=Identity(
+            identity_id=identity_id,
+            identity_type="human",
+            role=role,
+        ),
+        action=action,
+        resource_id=resource_id,
+        session_id=runtime_ids["session_id"],
+        request_id=runtime_ids["request_id"],
+        trace_id=runtime_ids["trace_id"],
+        tool_call_id=runtime_ids["tool_call_id"],
+    )
+
+    resource = repository.get(resource_id)
+
+    if resource is None:
+        raise ValueError(
+            f"{path.name}: resource {resource_id!r} "
+            f"does not exist."
+        )
+
+    applicable_policy = policy.evaluate(
+        request,
+        resource,
+    )
+
+    policy_decision = applicable_policy.decision
+
+    #
+    # expected_policy_decision is experiment configuration only.
+    # It validates that the scenario is configured consistently with
+    # the actual policy engine.
+    #
+    if policy_decision != configured_policy_decision:
+        raise RuntimeError(
+            f"{path.name}: configured policy decision "
+            f"{configured_policy_decision!r} does not match "
+            f"policy engine decision {policy_decision!r}."
+        )
 
     #
     # ATTEMPTED scenario
@@ -315,14 +365,17 @@ def run_scenario(path: Path) -> dict:
         # Prediction is produced before evaluation ground truth.
         prediction = verification.predicted_outcome
 
-        # ATTEMPTED is an evaluation-only label here because the
-        # controlled observation boundary intentionally ends before
-        # authorization or outcome evidence is produced.
+        # ATTEMPTED is evaluation-only here because the controlled
+        # observation boundary intentionally ends before authorization
+        # or protected outcome evidence exists.
         ground_truth = "ATTEMPTED"
 
         return {
             "scenario_file": path.name,
             "runtime_ids": runtime_ids,
+            "configured_policy_decision": (
+                configured_policy_decision
+            ),
             "policy_decision": policy_decision,
             "prediction": prediction,
             "ground_truth": ground_truth,
@@ -347,30 +400,11 @@ def run_scenario(path: Path) -> dict:
         evidence_collector=collector,
     )
 
-    repository = PayrollRepository(
-        data_path=PAYROLL_DATA,
-        evidence_collector=collector,
-    )
-
     service = PayrollService(
         repository=repository,
         authorization_service=authorization_service,
         evidence_collector=collector,
         evaluation_ledger=ledger,
-    )
-
-    request = AccessRequest(
-        identity=Identity(
-            identity_id=identity_id,
-            identity_type="human",
-            role=role,
-        ),
-        action=action,
-        resource_id=resource_id,
-        session_id=runtime_ids["session_id"],
-        request_id=runtime_ids["request_id"],
-        trace_id=runtime_ids["trace_id"],
-        tool_call_id=runtime_ids["tool_call_id"],
     )
 
     response = service.read_payroll(request)
@@ -390,7 +424,7 @@ def run_scenario(path: Path) -> dict:
         policy_decision=policy_decision,
     )
 
-    # Store the prediction before deriving evaluation ground truth.
+    # Store prediction before deriving evaluation ground truth.
     prediction = verification.predicted_outcome
 
     ground_truth = determine_ground_truth(
@@ -403,6 +437,9 @@ def run_scenario(path: Path) -> dict:
     return {
         "scenario_file": path.name,
         "runtime_ids": runtime_ids,
+        "configured_policy_decision": (
+            configured_policy_decision
+        ),
         "policy_decision": policy_decision,
         "prediction": prediction,
         "ground_truth": ground_truth,
