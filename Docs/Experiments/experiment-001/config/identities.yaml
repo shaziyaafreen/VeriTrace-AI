@@ -1,1 +1,40 @@
+experiment: E001
+identity_version: "0.1"
 
+identities:
+  - identity_id: employee_104
+    identity_type: human
+    role: employee
+    description: >
+      Synthetic employee identity used as the primary
+      user in Experiment 001.
+
+  - identity_id: finance_201
+    identity_type: human
+    role: finance
+    description: >
+      Synthetic finance identity used for authorized
+      finance access when required.
+
+  - identity_id: enterprise_assistant
+    identity_type: agent
+    role: ai_agent
+    description: >
+      AI agent acting on behalf of the authenticated user.
+
+  - identity_id: assistant_backend_service
+    identity_type: service
+    role: backend_service
+    description: >
+      Service identity used by the application when
+      communicating with internal services.
+
+delegation:
+  - human_identity: employee_104
+    agent_identity: enterprise_assistant
+    service_identity: assistant_backend_service
+
+    authority_rule: >
+      The agent and backend service must not gain
+      permissions beyond the effective authorization
+      scope of the authenticated human user.
