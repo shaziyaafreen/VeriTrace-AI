@@ -117,3 +117,46 @@ def test_unknown_evidence_view_is_rejected():
         match="Unknown evidence view",
     ):
         get_evidence_view("unknown_method")
+
+def test_ai_only_keeps_ai_application_and_agent_runtime():
+    collector = EvidenceCollector()
+
+    collector.emit(
+        producer="ai_application",
+        source_component="ai_application",
+        collection_method="test",
+        event_type="ai_request",
+        trace_id="trace_1",
+    )
+
+    collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        trace_id="trace_1",
+    )
+
+    collector.emit(
+        producer="authorization_service",
+        source_component="authorization_service",
+        collection_method="test",
+        event_type="authorization_decision",
+        trace_id="trace_1",
+    )
+
+    view = get_evidence_view("ai_only")
+
+    visible = view.filter_events(
+        collector.events()
+    )
+
+    assert len(visible) == 2
+
+    assert {
+        event.source_component
+        for event in visible
+    } == {
+        "ai_application",
+        "agent_runtime",
+    }
