@@ -39,6 +39,14 @@ EVIDENCE_CONDITIONS = {
             "identity and runtime relationships."
         ),
     ),
+    "shared_session_missing_trace_request": EvidenceCondition(
+        name="shared_session_missing_trace_request",
+        description=(
+            "Replace session identifiers with one shared session and "
+            "remove trace and request identifiers while preserving "
+            "other runtime relationships."
+        ),
+    ),
 }
 
 
@@ -75,6 +83,16 @@ class EvidenceConditionTransformer:
 
         if condition_name == "delayed_events":
             return self._delayed_events(event_list)
+
+        if (
+            condition_name
+            == "shared_session_missing_trace_request"
+        ):
+            return (
+                self._shared_session_missing_trace_request(
+                    event_list
+                )
+            )
 
         raise RuntimeError(
             f"Condition has no transformer: {condition_name}"
@@ -129,8 +147,10 @@ class EvidenceConditionTransformer:
                 transformed.append(event)
                 continue
 
-            observed_at = EvidenceConditionTransformer._parse_timestamp(
-                event.observed_at
+            observed_at = (
+                EvidenceConditionTransformer._parse_timestamp(
+                    event.observed_at
+                )
             )
 
             delayed_timestamp = (
@@ -148,9 +168,30 @@ class EvidenceConditionTransformer:
         return tuple(transformed)
 
     @staticmethod
-    def _parse_timestamp(value: str) -> datetime:
+    def _shared_session_missing_trace_request(
+        events: tuple[EvidenceEvent, ...],
+    ) -> tuple[EvidenceEvent, ...]:
+        transformed = []
+
+        for event in events:
+            transformed.append(
+                replace(
+                    event,
+                    session_id="shared_session",
+                    request_id=None,
+                    trace_id=None,
+                )
+            )
+
+        return tuple(transformed)
+
+    @staticmethod
+    def _parse_timestamp(
+        value: str,
+    ) -> datetime:
         try:
             return datetime.fromisoformat(value)
+
         except ValueError as error:
             raise ValueError(
                 f"Invalid observed_at timestamp: {value}"

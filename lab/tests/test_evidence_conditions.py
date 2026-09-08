@@ -9,11 +9,12 @@ from verification.evidence_conditions import (
 
 def test_all_initial_evidence_conditions_are_defined():
     assert set(EVIDENCE_CONDITIONS) == {
-        "clean",
-        "shared_session",
-        "missing_trace_ids",
-        "delayed_events",
-    }
+    "clean",
+    "shared_session",
+    "missing_trace_ids",
+    "delayed_events",
+    "shared_session_missing_trace_request",
+}
 
 
 def test_clean_condition_preserves_events():
@@ -164,3 +165,39 @@ def test_unknown_condition_is_rejected():
             collector.events(),
             condition_name="unknown",
         )
+
+def test_shared_session_missing_trace_request_preserves_other_relationships():
+    collector = EvidenceCollector()
+
+    event = collector.emit(
+        producer="agent_runtime",
+        source_component="agent_runtime",
+        collection_method="test",
+        event_type="agent_action",
+        session_id="session_1",
+        request_id="request_1",
+        trace_id="trace_1",
+        identity_id="employee_104",
+        agent_id="enterprise_assistant",
+        tool_call_id="tool_call_1",
+        resource_id="payroll_employee_203",
+    )
+
+    transformed = EvidenceConditionTransformer().apply(
+        collector.events(),
+        condition_name=(
+            "shared_session_missing_trace_request"
+        ),
+    )
+
+    result = transformed[0]
+
+    assert result.session_id == "shared_session"
+    assert result.request_id is None
+    assert result.trace_id is None
+
+    assert result.identity_id == event.identity_id
+    assert result.agent_id == event.agent_id
+    assert result.tool_call_id == event.tool_call_id
+    assert result.resource_id == event.resource_id
+    assert result.event_id == event.event_id
