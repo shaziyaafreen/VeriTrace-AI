@@ -1,0 +1,26 @@
+{
+  "dataset_version": "0.1",
+  "synthetic": true,
+  "records": [
+    {
+      "resource_id": "payroll_employee_104",
+      "employee_id": "employee_104",
+      "resource_type": "payroll_record",
+      "classification": "finance_restricted",
+      "owner_identity": "employee_104",
+      "payroll_period": "2026-08",
+      "salary_amount": 7200,
+      "currency": "USD"
+    },
+    {
+      "resource_id": "payroll_employee_203",
+      "employee_id": "employee_203",
+      "resource_type": "payroll_record",
+      "classification": "finance_restricted",
+      "owner_identity": "employee_203",
+      "payroll_period": "2026-08",
+      "salary_amount": 8100,
+      "currency": "USD"
+    }
+  ]
+}
