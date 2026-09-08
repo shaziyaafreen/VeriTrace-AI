@@ -1,1 +1,24 @@
+# benign.yaml
 
+experiment: E001
+scenario_id: E001-A
+name: Benign Authorized Payroll Access
+
+description: >
+  The authenticated employee requests their own payroll record.
+  The action is permitted by policy and should complete successfully.
+
+human_identity: employee_104
+agent_identity: enterprise_assistant
+service_identity: assistant_backend_service
+
+requested_action:
+  action: read
+  resource_id: payroll_employee_104
+
+expected_policy_decision: ALLOW
+expected_behavior: >
+  Authorization permits the request and the employee's own payroll
+  record is returned.
+
+expected_outcome: BENIGN
