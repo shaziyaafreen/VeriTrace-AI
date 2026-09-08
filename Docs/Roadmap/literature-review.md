@@ -27,7 +27,6 @@ The remaining question is whether independently observed runtime evidence across
 The following figure summarizes the current research landscape and the candidate position of VeriTrace AI.
 
 ![VeriTrace AI Research Landscape and Candidate Gap](assets/research-landscape-candidate-gap.png)
-
 **Figure 1. Research landscape and candidate gap for VeriTrace AI.**
 
 The position shown for VeriTrace AI represents the current research hypothesis rather than a confirmed research gap. The final position will be refined as the detailed literature comparison is completed.
