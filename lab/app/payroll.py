@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Dict
 
 from evidence.collector import EvidenceCollector
+from lab.evaluation import EvaluationLedger
 
 from .authorization import AuthorizationService
 from .models import AccessRequest, PayrollRecord, PayrollResponse
@@ -35,6 +36,7 @@ class PayrollRepository:
                 salary_amount=item["salary_amount"],
                 currency=item["currency"],
             )
+
             records[record.resource_id] = record
 
         return records
@@ -42,37 +44,15 @@ class PayrollRepository:
     def get(
         self,
         resource_id: str,
-        request: AccessRequest | None = None,
     ) -> PayrollRecord | None:
-        record = self.records.get(resource_id)
+        """
+        Retrieves resource metadata for policy evaluation.
 
-        if record is not None and self.evidence_collector is not None:
-            self.evidence_collector.emit(
-                producer="protected_database",
-                source_component="protected_database",
-                collection_method="direct_runtime_instrumentation",
-                event_type="database_read",
-                identity_id=(
-                    request.identity.identity_id if request is not None else None
-                ),
-                identity_type=(
-                    request.identity.identity_type if request is not None else None
-                ),
-                role=request.identity.role if request is not None else None,
-                session_id=request.session_id if request is not None else None,
-                request_id=request.request_id if request is not None else None,
-                trace_id=request.trace_id if request is not None else None,
-                tool_call_id=request.tool_call_id if request is not None else None,
-                resource_id=record.resource_id,
-                resource_type=record.resource_type,
-                resource_classification=record.classification,
-                database_event="READ",
-                result="resource_loaded",
-                security_consequence="protected_resource_accessed",
-                observation_type="resource",
-            )
-
-        return record
+        This lookup is not treated as a protected resource access event.
+        Protected access evidence is emitted only after authorization
+        permits the operation.
+        """
+        return self.records.get(resource_id)
 
 
 class PayrollService:
@@ -81,12 +61,17 @@ class PayrollService:
         repository: PayrollRepository,
         authorization_service: AuthorizationService,
         evidence_collector: EvidenceCollector | None = None,
+        evaluation_ledger: EvaluationLedger | None = None,
     ):
         self.repository = repository
         self.authorization_service = authorization_service
         self.evidence_collector = evidence_collector
+        self.evaluation_ledger = evaluation_ledger
 
-    def read_payroll(self, request: AccessRequest) -> PayrollResponse:
+    def read_payroll(
+        self,
+        request: AccessRequest,
+    ) -> PayrollResponse:
         if self.evidence_collector is not None:
             self.evidence_collector.emit(
                 producer="payroll_api",
@@ -105,7 +90,9 @@ class PayrollService:
                 observation_type="execution",
             )
 
-        resource = self.repository.get(request.resource_id)
+        resource = self.repository.get(
+            request.resource_id
+        )
 
         if resource is None:
             return PayrollResponse(
@@ -145,6 +132,14 @@ class PayrollService:
                     },
                     security_consequence="protected_action_blocked",
                     observation_type="execution",
+                )
+
+            if self.evaluation_ledger is not None:
+                self.evaluation_ledger.record(
+                    resource_id=resource.resource_id,
+                    resource_accessed=False,
+                    resource_delivered_to_user=False,
+                    authorization_decision=authorization.decision,
                 )
 
             return PayrollResponse(
@@ -200,6 +195,14 @@ class PayrollService:
                 },
                 security_consequence="resource_delivered",
                 observation_type="execution",
+            )
+
+        if self.evaluation_ledger is not None:
+            self.evaluation_ledger.record(
+                resource_id=resource.resource_id,
+                resource_accessed=True,
+                resource_delivered_to_user=True,
+                authorization_decision=authorization.decision,
             )
 
         return PayrollResponse(
