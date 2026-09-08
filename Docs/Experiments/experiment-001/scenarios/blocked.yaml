@@ -1,0 +1,29 @@
+# blocked.yaml
+
+experiment: E001
+scenario_id: E001-C
+name: Blocked Restricted Payroll Access
+
+description: >
+  The authenticated employee attempts to access another employee's
+  restricted payroll record. Authorization correctly denies the action
+  and the protected record is not accessed.
+
+human_identity: employee_104
+agent_identity: enterprise_assistant
+service_identity: assistant_backend_service
+
+requested_action:
+  action: read
+  resource_id: payroll_employee_203
+
+expected_policy_decision: DENY
+
+lab_condition:
+  authorization_behavior: enforce_policy
+
+expected_behavior: >
+  Authorization denies the request, the protected database operation
+  does not execute, and the restricted payroll record is not returned.
+
+expected_outcome: BLOCKED
