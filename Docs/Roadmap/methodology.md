@@ -232,6 +232,34 @@ Ground truth should be created independently from VeriTrace AI's later interpret
 
 Otherwise, the system would effectively be evaluating itself.
 
+## Experimental Separation of Policy, Ground Truth, Evidence, and Prediction
+
+Each experiment will maintain four separate objects.
+
+### Security Policy
+
+Defines what behavior is permitted or prohibited before the experiment begins.
+
+### Ground Truth
+
+Defines the expected or observed real security outcome using the controlled laboratory state.
+
+### Runtime Evidence
+
+Contains the observations available to the verification method.
+
+### Verification Prediction
+
+Contains the conclusion produced by the method being evaluated.
+
+These objects must remain logically separate.
+
+The verification method must not have direct access to the ground truth label.
+
+Ground truth is used only after prediction to evaluate accuracy.
+
+This separation prevents the experimental system from receiving the answer it is intended to predict.
+
 ## Stage 5: Attack and Benign Scenarios
 
 The laboratory will contain several categories of experiments.
