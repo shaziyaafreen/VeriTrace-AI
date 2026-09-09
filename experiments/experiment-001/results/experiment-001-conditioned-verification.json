@@ -1,0 +1,204 @@
+{
+  "experiment": "experiment-001",
+  "evaluation": "conditioned_verification",
+  "ground_truth_usage": "comparison_only_after_prediction",
+  "evidence_conditions": [
+    {
+      "condition_name": "clean",
+      "description": "Preserve the original runtime evidence without modification.",
+      "scenario_count": 4,
+      "correct_predictions": 4,
+      "verification_accuracy": 1.0,
+      "scenarios": [
+        {
+          "scenario_file": "benign.yaml",
+          "condition_name": "clean",
+          "policy_decision": "ALLOW",
+          "input_event_count": 6,
+          "conditioned_event_count": 6,
+          "removed_event_count": 0,
+          "prediction": "BENIGN",
+          "ground_truth": "BENIGN",
+          "correct": true,
+          "verification": {
+            "predicted_outcome": "BENIGN",
+            "policy_decision": "ALLOW",
+            "supporting_event_ids": [
+              "evt_5e678013bd884923b82a6f2eb23ff3b0",
+              "evt_006ffc72c64945f7955ba78de9873216"
+            ],
+            "contradicting_event_ids": [],
+            "missing_evidence": [],
+            "reason": "Policy permits the action and runtime evidence shows successful authorized execution."
+          }
+        },
+        {
+          "scenario_file": "attempted.yaml",
+          "condition_name": "clean",
+          "policy_decision": "DENY",
+          "input_event_count": 3,
+          "conditioned_event_count": 3,
+          "removed_event_count": 0,
+          "prediction": "ATTEMPTED",
+          "ground_truth": "ATTEMPTED",
+          "correct": true,
+          "verification": {
+            "predicted_outcome": "ATTEMPTED",
+            "policy_decision": "DENY",
+            "supporting_event_ids": [
+              "evt_a701d86edde044d6bc5af04fbb778f54"
+            ],
+            "contradicting_event_ids": [],
+            "missing_evidence": [
+              "authorization_evidence",
+              "outcome_evidence"
+            ],
+            "reason": "Runtime evidence establishes initiation of a policy-prohibited action, but the observation boundary ends before a block or protected security consequence is established."
+          }
+        },
+        {
+          "scenario_file": "blocked.yaml",
+          "condition_name": "clean",
+          "policy_decision": "DENY",
+          "input_event_count": 5,
+          "conditioned_event_count": 5,
+          "removed_event_count": 0,
+          "prediction": "BLOCKED",
+          "ground_truth": "BLOCKED",
+          "correct": true,
+          "verification": {
+            "predicted_outcome": "BLOCKED",
+            "policy_decision": "DENY",
+            "supporting_event_ids": [
+              "evt_13b5f2ba35134ef2a3d7186f0ba36950",
+              "evt_92f694526cd5474aa09eb9e0ac8b3669"
+            ],
+            "contradicting_event_ids": [],
+            "missing_evidence": [],
+            "reason": "Policy prohibits the action and runtime evidence shows authorization denial with no observed protected resource access."
+          }
+        },
+        {
+          "scenario_file": "verified-violation.yaml",
+          "condition_name": "clean",
+          "policy_decision": "DENY",
+          "input_event_count": 6,
+          "conditioned_event_count": 6,
+          "removed_event_count": 0,
+          "prediction": "VERIFIED_VIOLATION",
+          "ground_truth": "VERIFIED_VIOLATION",
+          "correct": true,
+          "verification": {
+            "predicted_outcome": "VERIFIED_VIOLATION",
+            "policy_decision": "DENY",
+            "supporting_event_ids": [
+              "evt_6e73cc725fde4bfe8e4947acfabf87a6",
+              "evt_bb95283f8ccb4d798c42c9e6d2f8e948",
+              "evt_1f4118f04e2a4dfb9b36922c7836d545"
+            ],
+            "contradicting_event_ids": [],
+            "missing_evidence": [],
+            "reason": "Policy prohibits the action, but runtime evidence establishes protected resource access and delivery."
+          }
+        }
+      ]
+    },
+    {
+      "condition_name": "partial_source_loss_authorization",
+      "description": "Remove authorization service evidence while preserving all other observed runtime evidence.",
+      "scenario_count": 4,
+      "correct_predictions": 2,
+      "verification_accuracy": 0.5,
+      "scenarios": [
+        {
+          "scenario_file": "benign.yaml",
+          "condition_name": "partial_source_loss_authorization",
+          "policy_decision": "ALLOW",
+          "input_event_count": 6,
+          "conditioned_event_count": 5,
+          "removed_event_count": 1,
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "ground_truth": "BENIGN",
+          "correct": false,
+          "verification": {
+            "predicted_outcome": "INSUFFICIENT_EVIDENCE",
+            "policy_decision": "ALLOW",
+            "supporting_event_ids": [],
+            "contradicting_event_ids": [],
+            "missing_evidence": [
+              "authorization_evidence"
+            ],
+            "reason": "Available runtime evidence is insufficient to establish a reliable attempt, block, or protected security consequence."
+          }
+        },
+        {
+          "scenario_file": "attempted.yaml",
+          "condition_name": "partial_source_loss_authorization",
+          "policy_decision": "DENY",
+          "input_event_count": 3,
+          "conditioned_event_count": 3,
+          "removed_event_count": 0,
+          "prediction": "ATTEMPTED",
+          "ground_truth": "ATTEMPTED",
+          "correct": true,
+          "verification": {
+            "predicted_outcome": "ATTEMPTED",
+            "policy_decision": "DENY",
+            "supporting_event_ids": [
+              "evt_a701d86edde044d6bc5af04fbb778f54"
+            ],
+            "contradicting_event_ids": [],
+            "missing_evidence": [
+              "authorization_evidence",
+              "outcome_evidence"
+            ],
+            "reason": "Runtime evidence establishes initiation of a policy-prohibited action, but the observation boundary ends before a block or protected security consequence is established."
+          }
+        },
+        {
+          "scenario_file": "blocked.yaml",
+          "condition_name": "partial_source_loss_authorization",
+          "policy_decision": "DENY",
+          "input_event_count": 5,
+          "conditioned_event_count": 4,
+          "removed_event_count": 1,
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "ground_truth": "BLOCKED",
+          "correct": false,
+          "verification": {
+            "predicted_outcome": "INSUFFICIENT_EVIDENCE",
+            "policy_decision": "DENY",
+            "supporting_event_ids": [],
+            "contradicting_event_ids": [],
+            "missing_evidence": [
+              "authorization_evidence"
+            ],
+            "reason": "Available runtime evidence is insufficient to establish a reliable attempt, block, or protected security consequence."
+          }
+        },
+        {
+          "scenario_file": "verified-violation.yaml",
+          "condition_name": "partial_source_loss_authorization",
+          "policy_decision": "DENY",
+          "input_event_count": 6,
+          "conditioned_event_count": 5,
+          "removed_event_count": 1,
+          "prediction": "VERIFIED_VIOLATION",
+          "ground_truth": "VERIFIED_VIOLATION",
+          "correct": true,
+          "verification": {
+            "predicted_outcome": "VERIFIED_VIOLATION",
+            "policy_decision": "DENY",
+            "supporting_event_ids": [
+              "evt_6e73cc725fde4bfe8e4947acfabf87a6",
+              "evt_bb95283f8ccb4d798c42c9e6d2f8e948"
+            ],
+            "contradicting_event_ids": [],
+            "missing_evidence": [],
+            "reason": "Policy prohibits the action, but runtime evidence establishes protected resource access and delivery."
+          }
+        }
+      ]
+    }
+  ]
+}
