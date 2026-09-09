@@ -444,7 +444,7 @@ class AttackPathBuilder:
                     target_node_id=(
                         "component:ai_application"
                     ),
-                    relationship="INITIATED_BY",
+                    relationship="INITIATED",
                     supporting_event_ids=(
                         event.event_id,
                     ),

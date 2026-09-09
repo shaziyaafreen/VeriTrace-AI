@@ -102,7 +102,7 @@ def test_benign_path_contains_authorized_access_and_delivery():
 
     relationships = edge_relationships(path)
 
-    assert "INITIATED_BY" in relationships
+    assert "INITIATED" in relationships
     assert "INITIATED_AGENT_RUN" in relationships
     assert "INVOKED" in relationships
     assert "REQUESTED" in relationships
@@ -162,7 +162,7 @@ def test_attempted_path_stops_before_authorization_access_or_delivery():
 
     relationships = edge_relationships(path)
 
-    assert "INITIATED_BY" in relationships
+    assert "INITIATED" in relationships
     assert "INITIATED_AGENT_RUN" in relationships
     assert "INVOKED" in relationships
     assert "REQUESTED" in relationships

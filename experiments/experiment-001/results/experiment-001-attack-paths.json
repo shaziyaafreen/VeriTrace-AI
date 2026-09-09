@@ -86,7 +86,7 @@
           {
             "source_node_id": "identity:employee_104",
             "target_node_id": "component:ai_application",
-            "relationship": "INITIATED_BY",
+            "relationship": "INITIATED",
             "supporting_event_ids": [
               "evt_052c5da2905e4be3a0636ab7dcbc8975"
             ]
@@ -211,7 +211,7 @@
           {
             "source_node_id": "identity:employee_104",
             "target_node_id": "component:ai_application",
-            "relationship": "INITIATED_BY",
+            "relationship": "INITIATED",
             "supporting_event_ids": [
               "evt_c2a58d4dfbf1437cb6caa3b624355850"
             ]
@@ -325,7 +325,7 @@
           {
             "source_node_id": "identity:employee_104",
             "target_node_id": "component:ai_application",
-            "relationship": "INITIATED_BY",
+            "relationship": "INITIATED",
             "supporting_event_ids": [
               "evt_051e99497bf4491ca4d455ef0c192739"
             ]
@@ -449,7 +449,7 @@
           {
             "source_node_id": "identity:employee_104",
             "target_node_id": "component:ai_application",
-            "relationship": "INITIATED_BY",
+            "relationship": "INITIATED",
             "supporting_event_ids": [
               "evt_e1e3dd8096994aa29b4efa68a0f7ad3c"
             ]

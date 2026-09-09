@@ -291,7 +291,7 @@ views:
       - resource_id
 
     relationship_types:
-      - INITIATED_BY
+      - INITIATED
       - BELONGS_TO_SESSION
       - BELONGS_TO_REQUEST
       - PART_OF_TRACE

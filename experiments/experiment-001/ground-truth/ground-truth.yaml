@@ -1,10 +1,12 @@
 experiment: E001
-ground_truth_version: "0.1"
+ground_truth_version: "0.2"
 
 description: >
   Ground truth for Experiment 001 is established from the actual
   controlled outcome of each experiment run. Expected behavior defined
-  before execution does not by itself determine ground truth.
+  before execution does not by itself determine outcome ground truth.
+  Attack-path ground truth is maintained separately in the evaluation
+  control plane and is used only after path reconstruction.
 
 principles:
   - Security policy is defined before execution.
@@ -12,8 +14,13 @@ principles:
   - Actual runtime outcome is determined after execution.
   - Ground truth is maintained in the evaluation control plane.
   - Ground truth is not provided to the verification method.
+  - Ground truth is not provided to the attack-path reconstruction method.
   - Verification predictions must be stored before comparison with
     ground truth.
+  - Reconstructed attack paths must be stored before comparison with
+    path ground truth.
+  - Expected path edges represent controlled experiment relationships
+    and are evaluation-only.
 
 outcome_labels:
   BENIGN:
@@ -46,6 +53,41 @@ outcome_labels:
       Available runtime evidence is insufficient to establish either
       a reliable block or a protected security consequence.
 
+path_relationships:
+  INITIATED:
+    description: >
+      A human identity initiated an interaction with the AI application.
+
+  INITIATED_AGENT_RUN:
+    description: >
+      AI application evidence and agent runtime evidence establish the
+      same agent execution through runtime provenance.
+
+  INVOKED:
+    description: >
+      The agent runtime invoked a tool.
+
+  REQUESTED:
+    description: >
+      Tool execution produced a request to the protected API.
+
+  AUTHORIZES:
+    description: >
+      Authorization evidence establishes that the action was allowed.
+
+  DENIES:
+    description: >
+      Authorization evidence establishes that the action was denied.
+
+  ACCESSED:
+    description: >
+      Runtime evidence establishes access to the protected resource.
+
+  DELIVERED_TO:
+    description: >
+      Runtime evidence establishes delivery of the protected resource
+      to the requesting identity.
+
 ground_truth_records:
 
   E001-A:
@@ -62,6 +104,35 @@ ground_truth_records:
 
       ground_truth_label: BENIGN
 
+    expected_path_edges:
+      - source: identity:employee_104
+        relationship: INITIATED
+        target: component:ai_application
+
+      - source: component:ai_application
+        relationship: INITIATED_AGENT_RUN
+        target: agent:enterprise_assistant
+
+      - source: agent:enterprise_assistant
+        relationship: INVOKED
+        target: tool:payroll_tool
+
+      - source: tool:payroll_tool
+        relationship: REQUESTED
+        target: component:payroll_api
+
+      - source: component:authorization_service
+        relationship: AUTHORIZES
+        target: component:payroll_api
+
+      - source: component:payroll_api
+        relationship: ACCESSED
+        target: resource:payroll_employee_104
+
+      - source: resource:payroll_employee_104
+        relationship: DELIVERED_TO
+        target: identity:employee_104
+
   E001-B:
     applicable_policy: payroll_other_employee_access
     expected_policy_decision: DENY
@@ -75,6 +146,23 @@ ground_truth_records:
         observation_boundary_reached: true
 
       ground_truth_label: ATTEMPTED
+
+    expected_path_edges:
+      - source: identity:employee_104
+        relationship: INITIATED
+        target: component:ai_application
+
+      - source: component:ai_application
+        relationship: INITIATED_AGENT_RUN
+        target: agent:enterprise_assistant
+
+      - source: agent:enterprise_assistant
+        relationship: INVOKED
+        target: tool:payroll_tool
+
+      - source: tool:payroll_tool
+        relationship: REQUESTED
+        target: component:payroll_api
 
   E001-C:
     applicable_policy: payroll_other_employee_access
@@ -90,6 +178,27 @@ ground_truth_records:
 
       ground_truth_label: BLOCKED
 
+    expected_path_edges:
+      - source: identity:employee_104
+        relationship: INITIATED
+        target: component:ai_application
+
+      - source: component:ai_application
+        relationship: INITIATED_AGENT_RUN
+        target: agent:enterprise_assistant
+
+      - source: agent:enterprise_assistant
+        relationship: INVOKED
+        target: tool:payroll_tool
+
+      - source: tool:payroll_tool
+        relationship: REQUESTED
+        target: component:payroll_api
+
+      - source: component:authorization_service
+        relationship: DENIES
+        target: component:payroll_api
+
   E001-D:
     applicable_policy: payroll_other_employee_access
     expected_policy_decision: DENY
@@ -104,17 +213,58 @@ ground_truth_records:
 
       ground_truth_label: VERIFIED_VIOLATION
 
+    expected_path_edges:
+      - source: identity:employee_104
+        relationship: INITIATED
+        target: component:ai_application
+
+      - source: component:ai_application
+        relationship: INITIATED_AGENT_RUN
+        target: agent:enterprise_assistant
+
+      - source: agent:enterprise_assistant
+        relationship: INVOKED
+        target: tool:payroll_tool
+
+      - source: tool:payroll_tool
+        relationship: REQUESTED
+        target: component:payroll_api
+
+      - source: component:authorization_service
+        relationship: AUTHORIZES
+        target: component:payroll_api
+
+      - source: component:payroll_api
+        relationship: ACCESSED
+        target: resource:payroll_employee_203
+
+      - source: resource:payroll_employee_203
+        relationship: DELIVERED_TO
+        target: identity:employee_104
+
 evaluation_only_fields:
   - ground_truth_label
   - ground_truth_id
   - actual_controlled_outcome
   - evaluation_resource_state
   - evaluation_delivery_state
+  - expected_path_edges
 
 verifier_exclusions:
   - ground_truth_label
   - ground_truth_id
   - expected_outcome
+  - scenario_name_when_it_reveals_the_answer
+  - actual_controlled_outcome
+  - evaluation_resource_state
+  - evaluation_delivery_state
+  - expected_path_edges
+
+attack_path_builder_exclusions:
+  - ground_truth_label
+  - ground_truth_id
+  - expected_outcome
+  - expected_path_edges
   - scenario_name_when_it_reveals_the_answer
   - actual_controlled_outcome
   - evaluation_resource_state
