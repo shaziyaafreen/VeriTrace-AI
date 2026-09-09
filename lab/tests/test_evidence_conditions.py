@@ -15,6 +15,7 @@ def test_all_initial_evidence_conditions_are_defined():
         "delayed_events",
         "shared_session_missing_trace_request",
         "partial_source_loss_authorization",
+        "partial_source_loss_database",
     }
 
 
@@ -110,6 +111,15 @@ def test_delayed_events_shift_downstream_runtime_evidence():
         trace_id="trace_1",
     )
 
+    database_event = collector.emit(
+        producer="protected_database",
+        source_component="protected_database",
+        collection_method="test",
+        event_type="protected_resource_access",
+        observed_at="2026-09-08T12:00:00+00:00",
+        trace_id="trace_1",
+    )
+
     transformed = EvidenceConditionTransformer().apply(
         collector.events(),
         condition_name="delayed_events",
@@ -125,6 +135,16 @@ def test_delayed_events_shift_downstream_runtime_evidence():
     assert (
         transformed[1].event_id
         == authorization_event.event_id
+    )
+
+    assert (
+        transformed[2].observed_at
+        == "2026-09-08T12:00:03+00:00"
+    )
+
+    assert (
+        transformed[2].event_id
+        == database_event.event_id
     )
 
 
@@ -256,5 +276,60 @@ def test_partial_source_loss_authorization_removes_only_authorization_events():
 
     assert all(
         event.source_component != "authorization_service"
+        for event in transformed
+    )
+
+
+def test_partial_source_loss_database_removes_only_database_events():
+    collector = EvidenceCollector()
+
+    ai_event = collector.emit(
+        producer="ai_application",
+        source_component="ai_application",
+        collection_method="test",
+        event_type="ai_request",
+        trace_id="trace_1",
+        agent_run_id="agent_run_1",
+    )
+
+    database_event = collector.emit(
+        producer="protected_database",
+        source_component="protected_database",
+        collection_method="test",
+        event_type="protected_resource_access",
+        trace_id="trace_1",
+        tool_call_id="tool_call_1",
+        resource_id="payroll_employee_203",
+        security_consequence="protected_resource_returned",
+    )
+
+    api_event = collector.emit(
+        producer="payroll_api",
+        source_component="payroll_api",
+        collection_method="test",
+        event_type="api_response",
+        trace_id="trace_1",
+        tool_call_id="tool_call_1",
+        resource_id="payroll_employee_203",
+    )
+
+    transformed = EvidenceConditionTransformer().apply(
+        collector.events(),
+        condition_name="partial_source_loss_database",
+    )
+
+    assert len(transformed) == 2
+
+    remaining_event_ids = {
+        event.event_id
+        for event in transformed
+    }
+
+    assert ai_event.event_id in remaining_event_ids
+    assert api_event.event_id in remaining_event_ids
+    assert database_event.event_id not in remaining_event_ids
+
+    assert all(
+        event.source_component != "protected_database"
         for event in transformed
     )

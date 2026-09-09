@@ -38,6 +38,7 @@ OUTPUT_RESULTS_PATH = (
 EVIDENCE_CONDITION_ORDER = (
     "clean",
     "partial_source_loss_authorization",
+    "partial_source_loss_database",
 )
 
 

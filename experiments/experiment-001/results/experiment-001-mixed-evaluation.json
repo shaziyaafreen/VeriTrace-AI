@@ -264,12 +264,12 @@
           "correlated_group_count": 2,
           "source_coverage": 1.0,
           "metrics": {
-            "true_positive_pairs": 17,
-            "false_positive_pairs": 73,
-            "false_negative_pairs": 26,
-            "precision": 0.18888888888888888,
-            "recall": 0.3953488372093023,
-            "f1": 0.2556390977443609
+            "true_positive_pairs": 19,
+            "false_positive_pairs": 75,
+            "false_negative_pairs": 24,
+            "precision": 0.20212765957446807,
+            "recall": 0.4418604651162791,
+            "f1": 0.2773722627737226
           }
         },
         {
@@ -294,12 +294,12 @@
           "correlated_group_count": 8,
           "source_coverage": 1.0,
           "metrics": {
-            "true_positive_pairs": 17,
+            "true_positive_pairs": 19,
             "false_positive_pairs": 0,
-            "false_negative_pairs": 26,
+            "false_negative_pairs": 24,
             "precision": 1.0,
-            "recall": 0.3953488372093023,
-            "f1": 0.5666666666666667
+            "recall": 0.4418604651162791,
+            "f1": 0.6129032258064516
           }
         },
         {
@@ -489,6 +489,88 @@
           "source_coverage": 1.0,
           "metrics": {
             "true_positive_pairs": 29,
+            "false_positive_pairs": 0,
+            "false_negative_pairs": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "condition_name": "partial_source_loss_database",
+      "description": "Remove protected database evidence while preserving all other observed runtime evidence.",
+      "event_count": 18,
+      "evidence_views": [
+        {
+          "view_name": "timestamp_only",
+          "input_event_count": 18,
+          "visible_event_count": 18,
+          "correlated_group_count": 1,
+          "source_coverage": 1.0,
+          "metrics": {
+            "true_positive_pairs": 33,
+            "false_positive_pairs": 120,
+            "false_negative_pairs": 0,
+            "precision": 0.21568627450980393,
+            "recall": 1.0,
+            "f1": 0.3548387096774193
+          }
+        },
+        {
+          "view_name": "session_request",
+          "input_event_count": 18,
+          "visible_event_count": 18,
+          "correlated_group_count": 4,
+          "source_coverage": 1.0,
+          "metrics": {
+            "true_positive_pairs": 33,
+            "false_positive_pairs": 0,
+            "false_negative_pairs": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "view_name": "timestamp_session_request",
+          "input_event_count": 18,
+          "visible_event_count": 18,
+          "correlated_group_count": 4,
+          "source_coverage": 1.0,
+          "metrics": {
+            "true_positive_pairs": 33,
+            "false_positive_pairs": 0,
+            "false_negative_pairs": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "view_name": "ai_only",
+          "input_event_count": 18,
+          "visible_event_count": 8,
+          "correlated_group_count": 4,
+          "source_coverage": 0.4444444444444444,
+          "metrics": {
+            "true_positive_pairs": 4,
+            "false_positive_pairs": 0,
+            "false_negative_pairs": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "view_name": "veritrace_multi_source",
+          "input_event_count": 18,
+          "visible_event_count": 18,
+          "correlated_group_count": 4,
+          "source_coverage": 1.0,
+          "metrics": {
+            "true_positive_pairs": 33,
             "false_positive_pairs": 0,
             "false_negative_pairs": 0,
             "precision": 1.0,

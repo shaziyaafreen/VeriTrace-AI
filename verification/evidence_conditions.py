@@ -54,6 +54,13 @@ EVIDENCE_CONDITIONS = {
             "all other observed runtime evidence."
         ),
     ),
+    "partial_source_loss_database": EvidenceCondition(
+        name="partial_source_loss_database",
+        description=(
+            "Remove protected database evidence while preserving "
+            "all other observed runtime evidence."
+        ),
+    ),
 }
 
 
@@ -104,6 +111,11 @@ class EvidenceConditionTransformer:
                 event_list
             )
 
+        if condition_name == "partial_source_loss_database":
+            return self._partial_source_loss_database(
+                event_list
+            )
+
         raise RuntimeError(
             f"Condition has no transformer: {condition_name}"
         )
@@ -149,7 +161,7 @@ class EvidenceConditionTransformer:
         downstream_components = {
             "authorization_service",
             "payroll_api",
-            "payroll_database",
+            "protected_database",
         }
 
         for event in events:
@@ -203,6 +215,16 @@ class EvidenceConditionTransformer:
             event
             for event in events
             if event.source_component != "authorization_service"
+        )
+
+    @staticmethod
+    def _partial_source_loss_database(
+        events: tuple[EvidenceEvent, ...],
+    ) -> tuple[EvidenceEvent, ...]:
+        return tuple(
+            event
+            for event in events
+            if event.source_component != "protected_database"
         )
 
     @staticmethod

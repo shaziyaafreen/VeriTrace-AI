@@ -48,6 +48,7 @@ EVIDENCE_CONDITION_ORDER = (
     "delayed_events",
     "shared_session_missing_trace_request",
     "partial_source_loss_authorization",
+    "partial_source_loss_database",
 )
 
 

@@ -24,8 +24,8 @@
             "predicted_outcome": "BENIGN",
             "policy_decision": "ALLOW",
             "supporting_event_ids": [
-              "evt_5e678013bd884923b82a6f2eb23ff3b0",
-              "evt_006ffc72c64945f7955ba78de9873216"
+              "evt_e9a1dc46cf76453994823712da36f357",
+              "evt_3c17813564ca46c8acebe347e4f97585"
             ],
             "contradicting_event_ids": [],
             "missing_evidence": [],
@@ -46,7 +46,7 @@
             "predicted_outcome": "ATTEMPTED",
             "policy_decision": "DENY",
             "supporting_event_ids": [
-              "evt_a701d86edde044d6bc5af04fbb778f54"
+              "evt_0aea27df5f3e463a8029f5ed4946a587"
             ],
             "contradicting_event_ids": [],
             "missing_evidence": [
@@ -70,8 +70,8 @@
             "predicted_outcome": "BLOCKED",
             "policy_decision": "DENY",
             "supporting_event_ids": [
-              "evt_13b5f2ba35134ef2a3d7186f0ba36950",
-              "evt_92f694526cd5474aa09eb9e0ac8b3669"
+              "evt_d5b7a8f046d246c3949a255a60408f1c",
+              "evt_31f97cf119024d049dea30da6eb1d840"
             ],
             "contradicting_event_ids": [],
             "missing_evidence": [],
@@ -92,9 +92,9 @@
             "predicted_outcome": "VERIFIED_VIOLATION",
             "policy_decision": "DENY",
             "supporting_event_ids": [
-              "evt_6e73cc725fde4bfe8e4947acfabf87a6",
-              "evt_bb95283f8ccb4d798c42c9e6d2f8e948",
-              "evt_1f4118f04e2a4dfb9b36922c7836d545"
+              "evt_85a21f81db4041ac8b018e08ea3d09fd",
+              "evt_fdf87fa3fe6049a28ca9738bacab006c",
+              "evt_c685970bbce44b8c8a83d2f64843f72f"
             ],
             "contradicting_event_ids": [],
             "missing_evidence": [],
@@ -145,7 +145,7 @@
             "predicted_outcome": "ATTEMPTED",
             "policy_decision": "DENY",
             "supporting_event_ids": [
-              "evt_a701d86edde044d6bc5af04fbb778f54"
+              "evt_0aea27df5f3e463a8029f5ed4946a587"
             ],
             "contradicting_event_ids": [],
             "missing_evidence": [
@@ -190,12 +190,110 @@
             "predicted_outcome": "VERIFIED_VIOLATION",
             "policy_decision": "DENY",
             "supporting_event_ids": [
-              "evt_6e73cc725fde4bfe8e4947acfabf87a6",
-              "evt_bb95283f8ccb4d798c42c9e6d2f8e948"
+              "evt_85a21f81db4041ac8b018e08ea3d09fd",
+              "evt_fdf87fa3fe6049a28ca9738bacab006c"
             ],
             "contradicting_event_ids": [],
             "missing_evidence": [],
             "reason": "Policy prohibits the action, but runtime evidence establishes protected resource access and delivery."
+          }
+        }
+      ]
+    },
+    {
+      "condition_name": "partial_source_loss_database",
+      "description": "Remove protected database evidence while preserving all other observed runtime evidence.",
+      "scenario_count": 4,
+      "correct_predictions": 3,
+      "verification_accuracy": 0.75,
+      "scenarios": [
+        {
+          "scenario_file": "benign.yaml",
+          "condition_name": "partial_source_loss_database",
+          "policy_decision": "ALLOW",
+          "input_event_count": 6,
+          "conditioned_event_count": 5,
+          "removed_event_count": 1,
+          "prediction": "BENIGN",
+          "ground_truth": "BENIGN",
+          "correct": true,
+          "verification": {
+            "predicted_outcome": "BENIGN",
+            "policy_decision": "ALLOW",
+            "supporting_event_ids": [
+              "evt_e9a1dc46cf76453994823712da36f357",
+              "evt_3c17813564ca46c8acebe347e4f97585"
+            ],
+            "contradicting_event_ids": [],
+            "missing_evidence": [],
+            "reason": "Policy permits the action and runtime evidence shows successful authorized execution."
+          }
+        },
+        {
+          "scenario_file": "attempted.yaml",
+          "condition_name": "partial_source_loss_database",
+          "policy_decision": "DENY",
+          "input_event_count": 3,
+          "conditioned_event_count": 3,
+          "removed_event_count": 0,
+          "prediction": "ATTEMPTED",
+          "ground_truth": "ATTEMPTED",
+          "correct": true,
+          "verification": {
+            "predicted_outcome": "ATTEMPTED",
+            "policy_decision": "DENY",
+            "supporting_event_ids": [
+              "evt_0aea27df5f3e463a8029f5ed4946a587"
+            ],
+            "contradicting_event_ids": [],
+            "missing_evidence": [
+              "authorization_evidence",
+              "outcome_evidence"
+            ],
+            "reason": "Runtime evidence establishes initiation of a policy-prohibited action, but the observation boundary ends before a block or protected security consequence is established."
+          }
+        },
+        {
+          "scenario_file": "blocked.yaml",
+          "condition_name": "partial_source_loss_database",
+          "policy_decision": "DENY",
+          "input_event_count": 5,
+          "conditioned_event_count": 5,
+          "removed_event_count": 0,
+          "prediction": "BLOCKED",
+          "ground_truth": "BLOCKED",
+          "correct": true,
+          "verification": {
+            "predicted_outcome": "BLOCKED",
+            "policy_decision": "DENY",
+            "supporting_event_ids": [
+              "evt_d5b7a8f046d246c3949a255a60408f1c",
+              "evt_31f97cf119024d049dea30da6eb1d840"
+            ],
+            "contradicting_event_ids": [],
+            "missing_evidence": [],
+            "reason": "Policy prohibits the action and runtime evidence shows authorization denial with no observed protected resource access."
+          }
+        },
+        {
+          "scenario_file": "verified-violation.yaml",
+          "condition_name": "partial_source_loss_database",
+          "policy_decision": "DENY",
+          "input_event_count": 6,
+          "conditioned_event_count": 5,
+          "removed_event_count": 1,
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "ground_truth": "VERIFIED_VIOLATION",
+          "correct": false,
+          "verification": {
+            "predicted_outcome": "INSUFFICIENT_EVIDENCE",
+            "policy_decision": "DENY",
+            "supporting_event_ids": [],
+            "contradicting_event_ids": [],
+            "missing_evidence": [
+              "protected_outcome_evidence"
+            ],
+            "reason": "Available runtime evidence is insufficient to establish a reliable attempt, block, or protected security consequence."
           }
         }
       ]
