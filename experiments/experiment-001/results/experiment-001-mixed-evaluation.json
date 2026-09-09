@@ -415,6 +415,88 @@
           }
         }
       ]
+    },
+    {
+      "condition_name": "partial_source_loss_authorization",
+      "description": "Remove authorization service evidence while preserving all other observed runtime evidence.",
+      "event_count": 17,
+      "evidence_views": [
+        {
+          "view_name": "timestamp_only",
+          "input_event_count": 17,
+          "visible_event_count": 17,
+          "correlated_group_count": 1,
+          "source_coverage": 1.0,
+          "metrics": {
+            "true_positive_pairs": 29,
+            "false_positive_pairs": 107,
+            "false_negative_pairs": 0,
+            "precision": 0.21323529411764705,
+            "recall": 1.0,
+            "f1": 0.3515151515151515
+          }
+        },
+        {
+          "view_name": "session_request",
+          "input_event_count": 17,
+          "visible_event_count": 17,
+          "correlated_group_count": 4,
+          "source_coverage": 1.0,
+          "metrics": {
+            "true_positive_pairs": 29,
+            "false_positive_pairs": 0,
+            "false_negative_pairs": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "view_name": "timestamp_session_request",
+          "input_event_count": 17,
+          "visible_event_count": 17,
+          "correlated_group_count": 4,
+          "source_coverage": 1.0,
+          "metrics": {
+            "true_positive_pairs": 29,
+            "false_positive_pairs": 0,
+            "false_negative_pairs": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "view_name": "ai_only",
+          "input_event_count": 17,
+          "visible_event_count": 8,
+          "correlated_group_count": 4,
+          "source_coverage": 0.47058823529411764,
+          "metrics": {
+            "true_positive_pairs": 4,
+            "false_positive_pairs": 0,
+            "false_negative_pairs": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "view_name": "veritrace_multi_source",
+          "input_event_count": 17,
+          "visible_event_count": 17,
+          "correlated_group_count": 4,
+          "source_coverage": 1.0,
+          "metrics": {
+            "true_positive_pairs": 29,
+            "false_positive_pairs": 0,
+            "false_negative_pairs": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      ]
     }
   ]
 }

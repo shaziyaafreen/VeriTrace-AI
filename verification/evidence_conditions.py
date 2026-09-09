@@ -47,6 +47,13 @@ EVIDENCE_CONDITIONS = {
             "other runtime relationships."
         ),
     ),
+    "partial_source_loss_authorization": EvidenceCondition(
+        name="partial_source_loss_authorization",
+        description=(
+            "Remove authorization service evidence while preserving "
+            "all other observed runtime evidence."
+        ),
+    ),
 }
 
 
@@ -88,10 +95,13 @@ class EvidenceConditionTransformer:
             condition_name
             == "shared_session_missing_trace_request"
         ):
-            return (
-                self._shared_session_missing_trace_request(
-                    event_list
-                )
+            return self._shared_session_missing_trace_request(
+                event_list
+            )
+
+        if condition_name == "partial_source_loss_authorization":
+            return self._partial_source_loss_authorization(
+                event_list
             )
 
         raise RuntimeError(
@@ -184,6 +194,16 @@ class EvidenceConditionTransformer:
             )
 
         return tuple(transformed)
+
+    @staticmethod
+    def _partial_source_loss_authorization(
+        events: tuple[EvidenceEvent, ...],
+    ) -> tuple[EvidenceEvent, ...]:
+        return tuple(
+            event
+            for event in events
+            if event.source_component != "authorization_service"
+        )
 
     @staticmethod
     def _parse_timestamp(
