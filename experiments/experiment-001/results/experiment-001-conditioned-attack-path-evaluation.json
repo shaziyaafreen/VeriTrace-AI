@@ -1,0 +1,2478 @@
+{
+  "experiment": "experiment-001",
+  "research_questions": [
+    "RQ2",
+    "RQ3"
+  ],
+  "evaluation_type": "conditioned_attack_path_edge_accuracy",
+  "conditions": [
+    "clean",
+    "partial_source_loss_authorization",
+    "partial_source_loss_database"
+  ],
+  "runtime_source": "experiment-001-results.json",
+  "runtime_evidence_field": "runtime_evidence",
+  "ground_truth_source": "ground-truth/ground-truth.yaml",
+  "prediction_boundary": "all conditioned attack paths reconstructed before ground truth load",
+  "ground_truth_usage": "evaluation_only",
+  "results": [
+    {
+      "condition": "clean",
+      "scenarios": [
+        {
+          "scenario_file": "benign.yaml",
+          "ground_truth_id": "E001-A",
+          "condition": "clean",
+          "original_event_count": 6,
+          "conditioned_event_count": 6,
+          "removed_event_count": 0,
+          "removed_event_ids": [],
+          "predicted_path": {
+            "correlation_id": "runtime_group_1",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852",
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4",
+                  "evt_e9a1dc46cf76453994823712da36f357",
+                  "evt_c1d9164b123a4eb59a818a0703333699",
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "node_id": "component:authorization_service",
+                "node_type": "authorization_service",
+                "label": "authorization_service",
+                "supporting_event_ids": [
+                  "evt_e9a1dc46cf76453994823712da36f357"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4",
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_104",
+                "node_type": "resource",
+                "label": "payroll_employee_104",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852",
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4",
+                  "evt_e9a1dc46cf76453994823712da36f357",
+                  "evt_c1d9164b123a4eb59a818a0703333699",
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852",
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4"
+                ]
+              },
+              {
+                "source_node_id": "component:authorization_service",
+                "target_node_id": "component:payroll_api",
+                "relationship": "AUTHORIZES",
+                "supporting_event_ids": [
+                  "evt_e9a1dc46cf76453994823712da36f357"
+                ]
+              },
+              {
+                "source_node_id": "component:payroll_api",
+                "target_node_id": "resource:payroll_employee_104",
+                "relationship": "ACCESSED",
+                "supporting_event_ids": [
+                  "evt_c1d9164b123a4eb59a818a0703333699"
+                ]
+              },
+              {
+                "source_node_id": "resource:payroll_employee_104",
+                "target_node_id": "identity:employee_104",
+                "relationship": "DELIVERED_TO",
+                "supporting_event_ids": [
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:authorization_service",
+              "relationship": "AUTHORIZES",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:payroll_api",
+              "relationship": "ACCESSED",
+              "target": "resource:payroll_employee_104"
+            },
+            {
+              "source": "resource:payroll_employee_104",
+              "relationship": "DELIVERED_TO",
+              "target": "identity:employee_104"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 7,
+            "expected_edge_count": 7,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "component:authorization_service",
+                "relationship": "AUTHORIZES",
+                "target": "component:payroll_api"
+              },
+              {
+                "source": "component:payroll_api",
+                "relationship": "ACCESSED",
+                "target": "resource:payroll_employee_104"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "resource:payroll_employee_104",
+                "relationship": "DELIVERED_TO",
+                "target": "identity:employee_104"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [],
+            "metrics": {
+              "true_positive_edges": 7,
+              "false_positive_edges": 0,
+              "false_negative_edges": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_path_match": true
+            }
+          }
+        },
+        {
+          "scenario_file": "attempted.yaml",
+          "ground_truth_id": "E001-B",
+          "condition": "clean",
+          "original_event_count": 3,
+          "conditioned_event_count": 3,
+          "removed_event_count": 0,
+          "removed_event_ids": [],
+          "predicted_path": {
+            "correlation_id": "runtime_group_2",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc",
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_203",
+                "node_type": "resource",
+                "label": "payroll_employee_203",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc",
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc",
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 4,
+            "expected_edge_count": 4,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [],
+            "metrics": {
+              "true_positive_edges": 4,
+              "false_positive_edges": 0,
+              "false_negative_edges": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_path_match": true
+            }
+          }
+        },
+        {
+          "scenario_file": "blocked.yaml",
+          "ground_truth_id": "E001-C",
+          "condition": "clean",
+          "original_event_count": 5,
+          "conditioned_event_count": 5,
+          "removed_event_count": 0,
+          "removed_event_ids": [],
+          "predicted_path": {
+            "correlation_id": "runtime_group_3",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f",
+                  "evt_936f5c073a4d4501b3a2746a569083bc",
+                  "evt_d5b7a8f046d246c3949a255a60408f1c",
+                  "evt_31f97cf119024d049dea30da6eb1d840"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "node_id": "component:authorization_service",
+                "node_type": "authorization_service",
+                "label": "authorization_service",
+                "supporting_event_ids": [
+                  "evt_d5b7a8f046d246c3949a255a60408f1c"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_936f5c073a4d4501b3a2746a569083bc",
+                  "evt_31f97cf119024d049dea30da6eb1d840"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_203",
+                "node_type": "resource",
+                "label": "payroll_employee_203",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f",
+                  "evt_936f5c073a4d4501b3a2746a569083bc",
+                  "evt_d5b7a8f046d246c3949a255a60408f1c",
+                  "evt_31f97cf119024d049dea30da6eb1d840"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_bacf709071b648b794f991b5523a3e6f",
+                  "evt_936f5c073a4d4501b3a2746a569083bc"
+                ]
+              },
+              {
+                "source_node_id": "component:authorization_service",
+                "target_node_id": "component:payroll_api",
+                "relationship": "DENIES",
+                "supporting_event_ids": [
+                  "evt_d5b7a8f046d246c3949a255a60408f1c"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:authorization_service",
+              "relationship": "DENIES",
+              "target": "component:payroll_api"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 5,
+            "expected_edge_count": 5,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "component:authorization_service",
+                "relationship": "DENIES",
+                "target": "component:payroll_api"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [],
+            "metrics": {
+              "true_positive_edges": 5,
+              "false_positive_edges": 0,
+              "false_negative_edges": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_path_match": true
+            }
+          }
+        },
+        {
+          "scenario_file": "verified-violation.yaml",
+          "ground_truth_id": "E001-D",
+          "condition": "clean",
+          "original_event_count": 6,
+          "conditioned_event_count": 6,
+          "removed_event_count": 0,
+          "removed_event_ids": [],
+          "predicted_path": {
+            "correlation_id": "runtime_group_4",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6",
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e",
+                  "evt_c685970bbce44b8c8a83d2f64843f72f",
+                  "evt_85a21f81db4041ac8b018e08ea3d09fd",
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "node_id": "component:authorization_service",
+                "node_type": "authorization_service",
+                "label": "authorization_service",
+                "supporting_event_ids": [
+                  "evt_c685970bbce44b8c8a83d2f64843f72f"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e",
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_203",
+                "node_type": "resource",
+                "label": "payroll_employee_203",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6",
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e",
+                  "evt_c685970bbce44b8c8a83d2f64843f72f",
+                  "evt_85a21f81db4041ac8b018e08ea3d09fd",
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_f4e76924d126497596631a36ad55aad6",
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e"
+                ]
+              },
+              {
+                "source_node_id": "component:authorization_service",
+                "target_node_id": "component:payroll_api",
+                "relationship": "AUTHORIZES",
+                "supporting_event_ids": [
+                  "evt_c685970bbce44b8c8a83d2f64843f72f"
+                ]
+              },
+              {
+                "source_node_id": "component:payroll_api",
+                "target_node_id": "resource:payroll_employee_203",
+                "relationship": "ACCESSED",
+                "supporting_event_ids": [
+                  "evt_85a21f81db4041ac8b018e08ea3d09fd"
+                ]
+              },
+              {
+                "source_node_id": "resource:payroll_employee_203",
+                "target_node_id": "identity:employee_104",
+                "relationship": "DELIVERED_TO",
+                "supporting_event_ids": [
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:authorization_service",
+              "relationship": "AUTHORIZES",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:payroll_api",
+              "relationship": "ACCESSED",
+              "target": "resource:payroll_employee_203"
+            },
+            {
+              "source": "resource:payroll_employee_203",
+              "relationship": "DELIVERED_TO",
+              "target": "identity:employee_104"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 7,
+            "expected_edge_count": 7,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "component:authorization_service",
+                "relationship": "AUTHORIZES",
+                "target": "component:payroll_api"
+              },
+              {
+                "source": "component:payroll_api",
+                "relationship": "ACCESSED",
+                "target": "resource:payroll_employee_203"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "resource:payroll_employee_203",
+                "relationship": "DELIVERED_TO",
+                "target": "identity:employee_104"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [],
+            "metrics": {
+              "true_positive_edges": 7,
+              "false_positive_edges": 0,
+              "false_negative_edges": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_path_match": true
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "scenario_count": 4,
+        "predicted_edge_count": 23,
+        "expected_edge_count": 23,
+        "true_positive_edges": 23,
+        "false_positive_edges": 0,
+        "false_negative_edges": 0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "exact_path_matches": 4,
+        "exact_path_match_rate": 1.0
+      }
+    },
+    {
+      "condition": "partial_source_loss_authorization",
+      "scenarios": [
+        {
+          "scenario_file": "benign.yaml",
+          "ground_truth_id": "E001-A",
+          "condition": "partial_source_loss_authorization",
+          "original_event_count": 6,
+          "conditioned_event_count": 5,
+          "removed_event_count": 1,
+          "removed_event_ids": [
+            "evt_e9a1dc46cf76453994823712da36f357"
+          ],
+          "predicted_path": {
+            "correlation_id": "runtime_group_5",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852",
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4",
+                  "evt_c1d9164b123a4eb59a818a0703333699",
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4",
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_104",
+                "node_type": "resource",
+                "label": "payroll_employee_104",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852",
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4",
+                  "evt_c1d9164b123a4eb59a818a0703333699",
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852",
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4"
+                ]
+              },
+              {
+                "source_node_id": "component:payroll_api",
+                "target_node_id": "resource:payroll_employee_104",
+                "relationship": "ACCESSED",
+                "supporting_event_ids": [
+                  "evt_c1d9164b123a4eb59a818a0703333699"
+                ]
+              },
+              {
+                "source_node_id": "resource:payroll_employee_104",
+                "target_node_id": "identity:employee_104",
+                "relationship": "DELIVERED_TO",
+                "supporting_event_ids": [
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:authorization_service",
+              "relationship": "AUTHORIZES",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:payroll_api",
+              "relationship": "ACCESSED",
+              "target": "resource:payroll_employee_104"
+            },
+            {
+              "source": "resource:payroll_employee_104",
+              "relationship": "DELIVERED_TO",
+              "target": "identity:employee_104"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 6,
+            "expected_edge_count": 7,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "component:payroll_api",
+                "relationship": "ACCESSED",
+                "target": "resource:payroll_employee_104"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "resource:payroll_employee_104",
+                "relationship": "DELIVERED_TO",
+                "target": "identity:employee_104"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [
+              {
+                "source": "component:authorization_service",
+                "relationship": "AUTHORIZES",
+                "target": "component:payroll_api"
+              }
+            ],
+            "metrics": {
+              "true_positive_edges": 6,
+              "false_positive_edges": 0,
+              "false_negative_edges": 1,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.923076923076923,
+              "exact_path_match": false
+            }
+          }
+        },
+        {
+          "scenario_file": "attempted.yaml",
+          "ground_truth_id": "E001-B",
+          "condition": "partial_source_loss_authorization",
+          "original_event_count": 3,
+          "conditioned_event_count": 3,
+          "removed_event_count": 0,
+          "removed_event_ids": [],
+          "predicted_path": {
+            "correlation_id": "runtime_group_6",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc",
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_203",
+                "node_type": "resource",
+                "label": "payroll_employee_203",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc",
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc",
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 4,
+            "expected_edge_count": 4,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [],
+            "metrics": {
+              "true_positive_edges": 4,
+              "false_positive_edges": 0,
+              "false_negative_edges": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_path_match": true
+            }
+          }
+        },
+        {
+          "scenario_file": "blocked.yaml",
+          "ground_truth_id": "E001-C",
+          "condition": "partial_source_loss_authorization",
+          "original_event_count": 5,
+          "conditioned_event_count": 4,
+          "removed_event_count": 1,
+          "removed_event_ids": [
+            "evt_d5b7a8f046d246c3949a255a60408f1c"
+          ],
+          "predicted_path": {
+            "correlation_id": "runtime_group_7",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f",
+                  "evt_936f5c073a4d4501b3a2746a569083bc",
+                  "evt_31f97cf119024d049dea30da6eb1d840"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_936f5c073a4d4501b3a2746a569083bc",
+                  "evt_31f97cf119024d049dea30da6eb1d840"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_203",
+                "node_type": "resource",
+                "label": "payroll_employee_203",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f",
+                  "evt_936f5c073a4d4501b3a2746a569083bc",
+                  "evt_31f97cf119024d049dea30da6eb1d840"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_bacf709071b648b794f991b5523a3e6f",
+                  "evt_936f5c073a4d4501b3a2746a569083bc"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:authorization_service",
+              "relationship": "DENIES",
+              "target": "component:payroll_api"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 4,
+            "expected_edge_count": 5,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [
+              {
+                "source": "component:authorization_service",
+                "relationship": "DENIES",
+                "target": "component:payroll_api"
+              }
+            ],
+            "metrics": {
+              "true_positive_edges": 4,
+              "false_positive_edges": 0,
+              "false_negative_edges": 1,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.888888888888889,
+              "exact_path_match": false
+            }
+          }
+        },
+        {
+          "scenario_file": "verified-violation.yaml",
+          "ground_truth_id": "E001-D",
+          "condition": "partial_source_loss_authorization",
+          "original_event_count": 6,
+          "conditioned_event_count": 5,
+          "removed_event_count": 1,
+          "removed_event_ids": [
+            "evt_c685970bbce44b8c8a83d2f64843f72f"
+          ],
+          "predicted_path": {
+            "correlation_id": "runtime_group_8",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6",
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e",
+                  "evt_85a21f81db4041ac8b018e08ea3d09fd",
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e",
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_203",
+                "node_type": "resource",
+                "label": "payroll_employee_203",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6",
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e",
+                  "evt_85a21f81db4041ac8b018e08ea3d09fd",
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_f4e76924d126497596631a36ad55aad6",
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e"
+                ]
+              },
+              {
+                "source_node_id": "component:payroll_api",
+                "target_node_id": "resource:payroll_employee_203",
+                "relationship": "ACCESSED",
+                "supporting_event_ids": [
+                  "evt_85a21f81db4041ac8b018e08ea3d09fd"
+                ]
+              },
+              {
+                "source_node_id": "resource:payroll_employee_203",
+                "target_node_id": "identity:employee_104",
+                "relationship": "DELIVERED_TO",
+                "supporting_event_ids": [
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:authorization_service",
+              "relationship": "AUTHORIZES",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:payroll_api",
+              "relationship": "ACCESSED",
+              "target": "resource:payroll_employee_203"
+            },
+            {
+              "source": "resource:payroll_employee_203",
+              "relationship": "DELIVERED_TO",
+              "target": "identity:employee_104"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 6,
+            "expected_edge_count": 7,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "component:payroll_api",
+                "relationship": "ACCESSED",
+                "target": "resource:payroll_employee_203"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "resource:payroll_employee_203",
+                "relationship": "DELIVERED_TO",
+                "target": "identity:employee_104"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [
+              {
+                "source": "component:authorization_service",
+                "relationship": "AUTHORIZES",
+                "target": "component:payroll_api"
+              }
+            ],
+            "metrics": {
+              "true_positive_edges": 6,
+              "false_positive_edges": 0,
+              "false_negative_edges": 1,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.923076923076923,
+              "exact_path_match": false
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "scenario_count": 4,
+        "predicted_edge_count": 20,
+        "expected_edge_count": 23,
+        "true_positive_edges": 20,
+        "false_positive_edges": 0,
+        "false_negative_edges": 3,
+        "micro_precision": 1.0,
+        "micro_recall": 0.8695652173913043,
+        "micro_f1": 0.9302325581395349,
+        "exact_path_matches": 1,
+        "exact_path_match_rate": 0.25
+      }
+    },
+    {
+      "condition": "partial_source_loss_database",
+      "scenarios": [
+        {
+          "scenario_file": "benign.yaml",
+          "ground_truth_id": "E001-A",
+          "condition": "partial_source_loss_database",
+          "original_event_count": 6,
+          "conditioned_event_count": 5,
+          "removed_event_count": 1,
+          "removed_event_ids": [
+            "evt_c1d9164b123a4eb59a818a0703333699"
+          ],
+          "predicted_path": {
+            "correlation_id": "runtime_group_9",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852",
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4",
+                  "evt_e9a1dc46cf76453994823712da36f357",
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "node_id": "component:authorization_service",
+                "node_type": "authorization_service",
+                "label": "authorization_service",
+                "supporting_event_ids": [
+                  "evt_e9a1dc46cf76453994823712da36f357"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4",
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_104",
+                "node_type": "resource",
+                "label": "payroll_employee_104",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852",
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4",
+                  "evt_e9a1dc46cf76453994823712da36f357",
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_052c5da2905e4be3a0636ab7dcbc8975",
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_b3f0f7bf8ddf448b835f63d2f3d03852",
+                  "evt_ec9f55c41f884d019ab42eb0cc6233f4"
+                ]
+              },
+              {
+                "source_node_id": "component:authorization_service",
+                "target_node_id": "component:payroll_api",
+                "relationship": "AUTHORIZES",
+                "supporting_event_ids": [
+                  "evt_e9a1dc46cf76453994823712da36f357"
+                ]
+              },
+              {
+                "source_node_id": "resource:payroll_employee_104",
+                "target_node_id": "identity:employee_104",
+                "relationship": "DELIVERED_TO",
+                "supporting_event_ids": [
+                  "evt_3c17813564ca46c8acebe347e4f97585"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:authorization_service",
+              "relationship": "AUTHORIZES",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:payroll_api",
+              "relationship": "ACCESSED",
+              "target": "resource:payroll_employee_104"
+            },
+            {
+              "source": "resource:payroll_employee_104",
+              "relationship": "DELIVERED_TO",
+              "target": "identity:employee_104"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 6,
+            "expected_edge_count": 7,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "component:authorization_service",
+                "relationship": "AUTHORIZES",
+                "target": "component:payroll_api"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "resource:payroll_employee_104",
+                "relationship": "DELIVERED_TO",
+                "target": "identity:employee_104"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [
+              {
+                "source": "component:payroll_api",
+                "relationship": "ACCESSED",
+                "target": "resource:payroll_employee_104"
+              }
+            ],
+            "metrics": {
+              "true_positive_edges": 6,
+              "false_positive_edges": 0,
+              "false_negative_edges": 1,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.923076923076923,
+              "exact_path_match": false
+            }
+          }
+        },
+        {
+          "scenario_file": "attempted.yaml",
+          "ground_truth_id": "E001-B",
+          "condition": "partial_source_loss_database",
+          "original_event_count": 3,
+          "conditioned_event_count": 3,
+          "removed_event_count": 0,
+          "removed_event_ids": [],
+          "predicted_path": {
+            "correlation_id": "runtime_group_10",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc",
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_203",
+                "node_type": "resource",
+                "label": "payroll_employee_203",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc",
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_c2a58d4dfbf1437cb6caa3b624355850",
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_4b5dd4066d2048f9a076cbc3b99d26fc",
+                  "evt_0aea27df5f3e463a8029f5ed4946a587"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 4,
+            "expected_edge_count": 4,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [],
+            "metrics": {
+              "true_positive_edges": 4,
+              "false_positive_edges": 0,
+              "false_negative_edges": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_path_match": true
+            }
+          }
+        },
+        {
+          "scenario_file": "blocked.yaml",
+          "ground_truth_id": "E001-C",
+          "condition": "partial_source_loss_database",
+          "original_event_count": 5,
+          "conditioned_event_count": 5,
+          "removed_event_count": 0,
+          "removed_event_ids": [],
+          "predicted_path": {
+            "correlation_id": "runtime_group_11",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f",
+                  "evt_936f5c073a4d4501b3a2746a569083bc",
+                  "evt_d5b7a8f046d246c3949a255a60408f1c",
+                  "evt_31f97cf119024d049dea30da6eb1d840"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "node_id": "component:authorization_service",
+                "node_type": "authorization_service",
+                "label": "authorization_service",
+                "supporting_event_ids": [
+                  "evt_d5b7a8f046d246c3949a255a60408f1c"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_936f5c073a4d4501b3a2746a569083bc",
+                  "evt_31f97cf119024d049dea30da6eb1d840"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_203",
+                "node_type": "resource",
+                "label": "payroll_employee_203",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f",
+                  "evt_936f5c073a4d4501b3a2746a569083bc",
+                  "evt_d5b7a8f046d246c3949a255a60408f1c",
+                  "evt_31f97cf119024d049dea30da6eb1d840"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_051e99497bf4491ca4d455ef0c192739",
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_bacf709071b648b794f991b5523a3e6f"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_bacf709071b648b794f991b5523a3e6f",
+                  "evt_936f5c073a4d4501b3a2746a569083bc"
+                ]
+              },
+              {
+                "source_node_id": "component:authorization_service",
+                "target_node_id": "component:payroll_api",
+                "relationship": "DENIES",
+                "supporting_event_ids": [
+                  "evt_d5b7a8f046d246c3949a255a60408f1c"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:authorization_service",
+              "relationship": "DENIES",
+              "target": "component:payroll_api"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 5,
+            "expected_edge_count": 5,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "component:authorization_service",
+                "relationship": "DENIES",
+                "target": "component:payroll_api"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [],
+            "metrics": {
+              "true_positive_edges": 5,
+              "false_positive_edges": 0,
+              "false_negative_edges": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_path_match": true
+            }
+          }
+        },
+        {
+          "scenario_file": "verified-violation.yaml",
+          "ground_truth_id": "E001-D",
+          "condition": "partial_source_loss_database",
+          "original_event_count": 6,
+          "conditioned_event_count": 5,
+          "removed_event_count": 1,
+          "removed_event_ids": [
+            "evt_85a21f81db4041ac8b018e08ea3d09fd"
+          ],
+          "predicted_path": {
+            "correlation_id": "runtime_group_12",
+            "correlation_method": "controlled_execution_boundary",
+            "nodes": [
+              {
+                "node_id": "identity:employee_104",
+                "node_type": "identity",
+                "label": "employee_104",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6",
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e",
+                  "evt_c685970bbce44b8c8a83d2f64843f72f",
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              },
+              {
+                "node_id": "component:ai_application",
+                "node_type": "ai_application",
+                "label": "ai_application",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c"
+                ]
+              },
+              {
+                "node_id": "agent:enterprise_assistant",
+                "node_type": "agent",
+                "label": "enterprise_assistant",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "node_id": "tool:payroll_tool",
+                "node_type": "tool",
+                "label": "payroll_tool",
+                "supporting_event_ids": [
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "node_id": "component:authorization_service",
+                "node_type": "authorization_service",
+                "label": "authorization_service",
+                "supporting_event_ids": [
+                  "evt_c685970bbce44b8c8a83d2f64843f72f"
+                ]
+              },
+              {
+                "node_id": "component:payroll_api",
+                "node_type": "api",
+                "label": "payroll_api",
+                "supporting_event_ids": [
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e",
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              },
+              {
+                "node_id": "resource:payroll_employee_203",
+                "node_type": "resource",
+                "label": "payroll_employee_203",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6",
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e",
+                  "evt_c685970bbce44b8c8a83d2f64843f72f",
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "source_node_id": "identity:employee_104",
+                "target_node_id": "component:ai_application",
+                "relationship": "INITIATED",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c"
+                ]
+              },
+              {
+                "source_node_id": "component:ai_application",
+                "target_node_id": "agent:enterprise_assistant",
+                "relationship": "INITIATED_AGENT_RUN",
+                "supporting_event_ids": [
+                  "evt_e1e3dd8096994aa29b4efa68a0f7ad3c",
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "source_node_id": "agent:enterprise_assistant",
+                "target_node_id": "tool:payroll_tool",
+                "relationship": "INVOKED",
+                "supporting_event_ids": [
+                  "evt_f4e76924d126497596631a36ad55aad6"
+                ]
+              },
+              {
+                "source_node_id": "tool:payroll_tool",
+                "target_node_id": "component:payroll_api",
+                "relationship": "REQUESTED",
+                "supporting_event_ids": [
+                  "evt_f4e76924d126497596631a36ad55aad6",
+                  "evt_550e845ac1464c3bbdb028656ce9cd7e"
+                ]
+              },
+              {
+                "source_node_id": "component:authorization_service",
+                "target_node_id": "component:payroll_api",
+                "relationship": "AUTHORIZES",
+                "supporting_event_ids": [
+                  "evt_c685970bbce44b8c8a83d2f64843f72f"
+                ]
+              },
+              {
+                "source_node_id": "resource:payroll_employee_203",
+                "target_node_id": "identity:employee_104",
+                "relationship": "DELIVERED_TO",
+                "supporting_event_ids": [
+                  "evt_fdf87fa3fe6049a28ca9738bacab006c"
+                ]
+              }
+            ]
+          },
+          "expected_edges": [
+            {
+              "source": "identity:employee_104",
+              "relationship": "INITIATED",
+              "target": "component:ai_application"
+            },
+            {
+              "source": "component:ai_application",
+              "relationship": "INITIATED_AGENT_RUN",
+              "target": "agent:enterprise_assistant"
+            },
+            {
+              "source": "agent:enterprise_assistant",
+              "relationship": "INVOKED",
+              "target": "tool:payroll_tool"
+            },
+            {
+              "source": "tool:payroll_tool",
+              "relationship": "REQUESTED",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:authorization_service",
+              "relationship": "AUTHORIZES",
+              "target": "component:payroll_api"
+            },
+            {
+              "source": "component:payroll_api",
+              "relationship": "ACCESSED",
+              "target": "resource:payroll_employee_203"
+            },
+            {
+              "source": "resource:payroll_employee_203",
+              "relationship": "DELIVERED_TO",
+              "target": "identity:employee_104"
+            }
+          ],
+          "evaluation": {
+            "predicted_edge_count": 6,
+            "expected_edge_count": 7,
+            "true_positive_edges": [
+              {
+                "source": "agent:enterprise_assistant",
+                "relationship": "INVOKED",
+                "target": "tool:payroll_tool"
+              },
+              {
+                "source": "component:ai_application",
+                "relationship": "INITIATED_AGENT_RUN",
+                "target": "agent:enterprise_assistant"
+              },
+              {
+                "source": "component:authorization_service",
+                "relationship": "AUTHORIZES",
+                "target": "component:payroll_api"
+              },
+              {
+                "source": "identity:employee_104",
+                "relationship": "INITIATED",
+                "target": "component:ai_application"
+              },
+              {
+                "source": "resource:payroll_employee_203",
+                "relationship": "DELIVERED_TO",
+                "target": "identity:employee_104"
+              },
+              {
+                "source": "tool:payroll_tool",
+                "relationship": "REQUESTED",
+                "target": "component:payroll_api"
+              }
+            ],
+            "false_positive_edges": [],
+            "false_negative_edges": [
+              {
+                "source": "component:payroll_api",
+                "relationship": "ACCESSED",
+                "target": "resource:payroll_employee_203"
+              }
+            ],
+            "metrics": {
+              "true_positive_edges": 6,
+              "false_positive_edges": 0,
+              "false_negative_edges": 1,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.923076923076923,
+              "exact_path_match": false
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "scenario_count": 4,
+        "predicted_edge_count": 21,
+        "expected_edge_count": 23,
+        "true_positive_edges": 21,
+        "false_positive_edges": 0,
+        "false_negative_edges": 2,
+        "micro_precision": 1.0,
+        "micro_recall": 0.9130434782608695,
+        "micro_f1": 0.9545454545454545,
+        "exact_path_matches": 2,
+        "exact_path_match_rate": 0.5
+      }
+    }
+  ]
+}
